@@ -23,6 +23,16 @@ git push -u origin main
 ## 2.1. Включение веб-демки на GitHub Pages (1 клик)
 В настройках репозитория откройте **Settings → Pages → Build and deployment → Source** и выберите **GitHub Actions**. После каждого `git push` в `main` игра автоматически опубликуется по адресу `https://<ВАШ_ЛОГИН>.github.io/<ИМЯ_РЕПОЗИТОРИЯ>/`.
 
+Для локального Web-экспорта (Godot 4.3 и его export templates):
+
+```sh
+godot --headless --import --quit
+sh tools/export_web.sh
+python -m http.server --directory builds/web 8000
+```
+
+Скрипт добавляет файлы экрана загрузки рядом с `index.html`; для Anna в папку `bundle/` переносится **всё** содержимое `builds/web/`.
+
 ## 3. Настройка Release AAB (подпись для Google Play)
 1. Сгенерируйте release-ключ один раз локально:
    ```bash

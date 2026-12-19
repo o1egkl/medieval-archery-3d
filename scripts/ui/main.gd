@@ -225,10 +225,10 @@ func _build_levels() -> void:
 	var unlocked := int(SaveManager.data.get("unlocked_level", 1))
 	for lvl in GameConfig.levels:
 		var id := int(lvl["id"])
-		var stars := int(SaveManager.data["best_stars"].get(str(id), 0))
-		var star_str := "★".repeat(stars) + "☆".repeat(3 - stars)
+		var stars := clampi(int(SaveManager.data["best_stars"].get(str(id), 0)), 0, 3)
+		var rating := LocalizationManager.t("level_star_rating", {"stars": stars})
 		var bname := LocalizationManager.t("biome_" + str(lvl["biome"]))
-		var btn := _make_button("%d\n%s\n%s" % [id, bname.substr(0, 12), star_str], func(): _try_start_level(id), 210.0)
+		var btn := _make_button("%d\n%s\n%s" % [id, bname.substr(0, 12), rating], func(): _try_start_level(id), 210.0)
 		btn.custom_minimum_size = Vector2(210, 96)
 		btn.disabled = (id > unlocked)
 		grid.add_child(btn)

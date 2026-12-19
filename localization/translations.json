@@ -24,6 +24,10 @@
       "en": "Select Level",
       "ru": "Выбрать уровень"
     },
+    "level_star_rating": {
+      "en": "Stars: {stars}/3",
+      "ru": "Звёзды: {stars}/3"
+    },
     "btn_help": {
       "en": "Help & Rules",
       "ru": "Справка и правила"

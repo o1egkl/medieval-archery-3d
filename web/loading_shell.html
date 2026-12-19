@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>$GODOT_PROJECT_NAME</title>
+	<link rel="stylesheet" href="loading.css">
+	$GODOT_HEAD_INCLUDE
+</head>
+<body>
+	<canvas id="canvas" tabindex="0" aria-label="Medieval Archery Range 3D">
+		This browser does not support canvas.
+	</canvas>
+	<section id="loader">
+		<div class="card">
+			<h1>Medieval Archery Range 3D</h1>
+			<p id="phase" role="status" aria-live="polite">Loading game files&hellip;</p>
+			<progress id="progress" max="100" aria-label="Game loading progress"></progress>
+			<button id="retry" type="button" hidden>Retry</button>
+			<noscript><p>Enable JavaScript to play.</p></noscript>
+		</div>
+	</section>
+	<template id="godot-config">$GODOT_CONFIG</template>
+	<script defer src="$GODOT_URL"></script>
+	<script defer src="loading.js"></script>
+</body>
+</html>

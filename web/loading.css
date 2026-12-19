@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #17110d; }
+body { color: #f4e2bd; font-family: system-ui, sans-serif; }
+#canvas { display: block; margin: 0; border: 0; outline: none; }
+#loader {
+	position: fixed; inset: 0; display: grid; place-items: center; padding: 1rem;
+	background: radial-gradient(ellipse at center, #402e20, #17110d 72%);
+}
+[hidden] { display: none !important; }
+.card {
+	width: min(100%, 32rem); padding: clamp(1rem, 5vw, 2rem); text-align: center;
+	border: 1px solid #b79759; border-radius: 1rem; background: #211810;
+}
+h1 { margin: 0 0 1rem; font-size: clamp(1.35rem, 4vw, 2rem); }
+p { margin: 0.6rem 0; }
+#phase { min-height: 2.6em; }
+progress { width: 100%; height: 0.85rem; accent-color: #e7bc70; }
+button { padding: 0.55rem 1.1rem; color: #1b130e; background: #e7bc70;
+	border: 1px solid #e7bc70; border-radius: 0.4rem; font: inherit; cursor: pointer; }

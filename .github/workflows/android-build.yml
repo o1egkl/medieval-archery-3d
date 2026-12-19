@@ -73,7 +73,7 @@ jobs:
           HOME=/root godot --headless --import --quit || true
 
       - name: Export Web (single-threaded for GitHub Pages)
-        run: HOME=/root godot --headless --verbose --export-release "Web" builds/web/index.html
+        run: HOME=/root sh tools/export_web.sh
 
       - name: Upload Web build artifact for Pages
         uses: actions/upload-pages-artifact@v3
