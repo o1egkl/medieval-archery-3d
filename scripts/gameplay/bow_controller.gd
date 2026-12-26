@@ -23,16 +23,15 @@ var _string_top: MeshInstance3D
 var _string_bot: MeshInstance3D
 var _top_tip := Vector3(0.0, 0.58, 0.12)
 var _bot_tip := Vector3(0.0, -0.58, 0.12)
-var _active_touch_idx: int = -1
 var _draw_source: String = "" # "" | "mouse" | "touch"
 var _recoil: float = 0.0
 var is_touch_mode: bool = false
-var cancel_zone_rect: Rect2 = Rect2()
+var fatigued: bool = false
 
 func _ready() -> void:
 	fov = 60.0
 	position = Vector3(0.0, 1.68, 0.0)
-	is_touch_mode = DisplayServer.is_touchscreen_available()
+	is_touch_mode = OS.has_feature("android") or DisplayServer.is_touchscreen_available()
 	_build_first_person_bow()
 
 func _build_first_person_bow() -> void:
@@ -226,6 +225,7 @@ func reset_aim() -> void:
 func set_aim_active(enabled: bool) -> void:
 	input_enabled = enabled
 	if not enabled:
+		cancel_draw()
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	elif not is_touch_mode and not DisplayServer.is_touchscreen_available():
@@ -237,7 +237,6 @@ func cancel_draw() -> void:
 		_draw_source = ""
 		draw_ratio = 0.0
 		_hold_time = 0.0
-		_active_touch_idx = -1
 		_update_bowstring(0.0)
 		emit_signal("draw_changed", 0.0, false)
 
@@ -249,7 +248,7 @@ func _set_touch_mode(touch: bool) -> void:
 		emit_signal("input_mode_changed", is_touch_mode)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not input_enabled:
+	if not input_enabled or _draw_source == "touch":
 		return
 	var sens := float(SaveManager.get_setting("aim_sensitivity", 1.0)) * 0.0032
 
@@ -265,11 +264,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.pressed and not is_drawing:
 			if not DisplayServer.is_touchscreen_available() and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 				Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-			_draw_source = "mouse"
-			is_drawing = true
-			draw_ratio = 0.0
-			_hold_time = 0.0
-			AudioManager.play_sfx("bow_draw")
+			begin_draw("mouse")
 		elif not event.pressed and is_drawing and _draw_source == "mouse":
 			_release_shot()
 		return
@@ -282,31 +277,30 @@ func _unhandled_input(event: InputEvent) -> void:
 				AudioManager.play_sfx("ui_click")
 			return
 
-	if event is InputEventScreenTouch:
-		if event.pressed and not is_drawing and _draw_source == "" and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			_set_touch_mode(true)
-			_draw_source = "touch"
-			_active_touch_idx = event.index
-			is_drawing = true
-			draw_ratio = 0.0
-			_hold_time = 0.0
-			AudioManager.play_sfx("bow_draw")
-		elif not event.pressed and is_drawing and _draw_source == "touch" and event.index == _active_touch_idx:
-			if cancel_zone_rect.size.x > 0.0 and cancel_zone_rect.has_point(event.position):
-				cancel_draw()
-				AudioManager.play_sfx("ui_click")
-			else:
-				_release_shot()
-			_active_touch_idx = -1
-	elif event is InputEventScreenDrag:
-		if _draw_source == "touch" and event.index == _active_touch_idx:
-			_yaw = clampf(_yaw - event.relative.x * sens, -0.65, 0.65)
-			_pitch = clampf(_pitch - event.relative.y * sens, -0.25, 0.45)
-	elif event is InputEventMouseMotion:
-		if _draw_source != "touch":
-			_set_touch_mode(false)
-			_yaw = clampf(_yaw - event.relative.x * sens, -0.65, 0.65)
-			_pitch = clampf(_pitch - event.relative.y * sens, -0.25, 0.45)
+	if event is InputEventMouseMotion and event.device != -1:
+		_set_touch_mode(false)
+		aim_by(event.relative, sens)
+
+func aim_by(motion: Vector2, sensitivity: float) -> void:
+	_yaw = clampf(_yaw - motion.x * sensitivity, -0.65, 0.65)
+	_pitch = clampf(_pitch - motion.y * sensitivity, -0.25, 0.45)
+
+func begin_draw(source: String) -> void:
+	_draw_source = source
+	is_drawing = true
+	fatigued = false
+	draw_ratio = 0.0
+	_hold_time = 0.0
+	AudioManager.play_sfx("bow_draw")
+	draw_changed.emit(0.0, true)
+
+func end_touch_draw() -> void:
+	if input_enabled and is_drawing and _draw_source == "touch":
+		_release_shot()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		cancel_draw()
 
 func _release_shot() -> void:
 	is_drawing = false
@@ -336,8 +330,12 @@ func _process(delta: float) -> void:
 	_recoil = maxf(0.0, _recoil - delta * 5.0)
 
 	if is_drawing:
+		var was_full := draw_ratio >= 1.0
 		_hold_time += delta
 		draw_ratio = minf(1.0, _hold_time / MAX_DRAW_TIME)
+		fatigued = _hold_time > FATIGUE_START_SEC
+		if not was_full and draw_ratio >= 1.0 and _draw_source == "touch":
+			AudioManager.vibrate(35)
 		emit_signal("draw_changed", draw_ratio, true)
 		if _hold_time > FATIGUE_START_SEC:
 			var fatigue := minf(1.0, (_hold_time - FATIGUE_START_SEC) * 0.55)

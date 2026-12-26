@@ -13,6 +13,8 @@ var data: Dictionary = {
 		"music_enabled": true,
 		"haptics_enabled": true,
 		"gyro_enabled": false,
+		"left_handed": false,
+		"touch_learned": false,
 		"aim_sensitivity": 1.0,
 		"graphics_quality": "medium"
 	},

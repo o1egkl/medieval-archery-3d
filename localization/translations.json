@@ -213,8 +213,8 @@
       "ru": "1. Управление и стрельба"
     },
     "help_controls_body": {
-      "en": "Desktop: Move the mouse freely to aim. Hold Left Mouse Button (LMB) to draw and release to fire. Press Right Mouse Button (RMB), Space, or R while holding to relax the bow without spending an arrow.\nMobile / Android: Drag to aim, hold to draw, release to fire. Tap '✕ Relax Bow' with your other thumb — or drag your finger onto '✕ Relax Bow' and release — to cancel the shot. Holding full draw past 3.5s causes hand sway.",
-      "ru": "ПК / браузер: свободно двигайте мышью для наведения. Зажмите ЛКМ для натяжения и отпустите для выстрела. Чтобы снять тетиву без траты стрелы — нажмите ПКМ, Пробел или R, не отпуская ЛКМ.\nСмартфон / Android: ведите пальцем для прицеливания, удерживайте для натяжения и отпустите для выстрела. Для отмены нажмите вторым пальцем на «✕ Снять тетиву» или переведите удерживаемый палец на эту кнопку и отпустите. Переудержание дольше 3,5 с вызывает покачивание рук."
+      "en": "Desktop: Move the mouse freely to aim. Hold Left Mouse Button (LMB) to draw and release to fire. Press Right Mouse Button (RMB), Space, or R while holding to relax the bow without spending an arrow.\nOn mobile, drag on the field to aim. Hold the bow with another finger and release to fire. Slide onto the cross to cancel. Sway starts after 3.5 s.",
+      "ru": "ПК / браузер: свободно двигайте мышью для наведения. Зажмите ЛКМ для натяжения и отпустите для выстрела. Чтобы снять тетиву без траты стрелы — нажмите ПКМ, Пробел или R, не отпуская ЛКМ.\nНа телефоне ведите пальцем по полю, чтобы прицелиться. Другим пальцем удерживайте кнопку лука и отпустите для выстрела. Для отмены сдвиньте палец на крестик. Через 3,5 с руки начнут дрожать."
     },
     "help_ballistics_title": {
       "en": "2. Gravity & Wind",
@@ -251,6 +251,30 @@
     "hit_all_cleared": {
       "en": "ALL TARGETS CLEARED! +{pts}",
       "ru": "ВСЕ ЦЕЛИ ПОРАЖЕНЫ! +{pts}"
+    },
+    "settings_left": {
+      "en": "Left-handed touch controls",
+      "ru": "Управление для левшей"
+    },
+    "touch_draw": {
+      "en": "Hold",
+      "ru": "Натянуть"
+    },
+    "touch_cancel": {
+      "en": "Cancel",
+      "ru": "Отмена"
+    },
+    "touch_aim": {
+      "en": "Drag to aim",
+      "ru": "Ведите пальцем для прицеливания"
+    },
+    "touch_hold": {
+      "en": "Hold the bow button",
+      "ru": "Зажмите кнопку лука"
+    },
+    "touch_fire": {
+      "en": "Release to shoot",
+      "ru": "Отпустите для выстрела"
     }
   }
 }

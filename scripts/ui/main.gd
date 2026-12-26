@@ -30,6 +30,7 @@ var _hud_feedback_pill: PanelContainer
 var _hud_combo_pill: PanelContainer
 var _hud_barrel_pill: PanelContainer
 var _cancel_btn: Button
+var _touch_controls: Control
 
 func _ready() -> void:
 	level_scene = LevelSceneScript.new()
@@ -311,7 +312,8 @@ func _build_settings() -> void:
 		["settings_sound", "sound_enabled"],
 		["settings_music", "music_enabled"],
 		["settings_haptics", "haptics_enabled"],
-		["settings_gyro", "gyro_enabled"]
+		["settings_gyro", "gyro_enabled"],
+		["settings_left", "left_handed"]
 	]
 	for item in toggles:
 		var row := HBoxContainer.new()
@@ -320,7 +322,7 @@ func _build_settings() -> void:
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(lbl)
 		var cb := CheckButton.new()
-		cb.button_pressed = bool(SaveManager.get_setting(item[1], true))
+		cb.button_pressed = bool(SaveManager.get_setting(item[1], item[1] != "left_handed"))
 		var setting_key: String = item[1]
 		cb.toggled.connect(func(v):
 			SaveManager.set_setting(setting_key, v)
@@ -462,7 +464,7 @@ func _build_hud() -> void:
 	menu_btn.offset_bottom = 68
 	hud_panel.add_child(menu_btn)
 
-	var cancel_key := "cancel_hint_touch" if level_scene.camera.is_touch_mode else "cancel_hint_desktop"
+	var cancel_key := "cancel_hint_desktop"
 	_cancel_btn = _make_button(LocalizationManager.t(cancel_key), func(): level_scene.camera.cancel_draw(), 300.0)
 	_cancel_btn.add_theme_stylebox_override("normal", _make_medieval_style(Color(0.46, 0.14, 0.10, 0.94), Color(0.96, 0.76, 0.30), 14))
 	_cancel_btn.add_theme_stylebox_override("hover", _make_medieval_style(Color(0.58, 0.18, 0.12, 0.98), Color(1.0, 0.86, 0.36), 14))
@@ -480,6 +482,13 @@ func _build_hud() -> void:
 	_reticle_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_reticle_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_panel.add_child(_reticle_overlay)
+
+	_touch_controls = preload("res://scripts/ui/touch_controls.gd").new()
+	_touch_controls.camera = level_scene.camera
+	_touch_controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_touch_controls.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hud_panel.add_child(_touch_controls)
+	_on_input_mode_changed(level_scene.camera.is_touch_mode)
 
 func _build_pause_modal() -> void:
 	pause_panel = _make_backdrop(0.76)
@@ -580,15 +589,17 @@ func _try_start_level(level_id: int) -> void:
 	level_scene.start_level(level_id)
 
 func _on_input_mode_changed(is_touch: bool) -> void:
-	if _cancel_btn != null:
-		_cancel_btn.text = LocalizationManager.t("cancel_hint_touch" if is_touch else "cancel_hint_desktop")
+	if _touch_controls != null:
+		_touch_controls.visible = is_touch
+		_cancel_btn.visible = not is_touch and level_scene.camera.is_drawing
 
 func _on_draw_changed(ratio: float, drawing: bool) -> void:
 	if _reticle_overlay != null:
 		_reticle_overlay.set_draw_state(ratio, drawing)
 	if _cancel_btn != null:
-		_cancel_btn.visible = drawing
-		level_scene.camera.cancel_zone_rect = _cancel_btn.get_global_rect() if drawing else Rect2()
+		_cancel_btn.visible = drawing and not level_scene.camera.is_touch_mode
+	if _touch_controls != null:
+		_touch_controls.update_draw(drawing)
 
 func _on_hud_updated(st: Dictionary) -> void:
 	if _hud_score_lbl == null:
