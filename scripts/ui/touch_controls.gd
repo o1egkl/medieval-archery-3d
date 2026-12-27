@@ -5,6 +5,7 @@ const GOLD := Color("#f4cc79")
 const INK := Color("#291b15dd")
 var camera: Camera3D
 var aim_id := -1
+var last_aim_position := Vector2.ZERO
 var bow_id := -1
 var aimed := false
 var tutorial := true
@@ -59,6 +60,7 @@ func _input(event: InputEvent) -> void:
 					camera.begin_draw("touch")
 			elif aim_id == -1:
 				aim_id = event.index
+				last_aim_position = event.position
 		elif event.index == bow_id:
 			if event.canceled or over_cancel:
 				camera.cancel_draw()
@@ -69,9 +71,13 @@ func _input(event: InputEvent) -> void:
 		else:
 			return
 	elif event.index == aim_id:
+		# Web drag.relative can include a second finger's movement.
+		# Measure only positions reported by the finger that owns the aim.
+		var motion: Vector2 = event.position - last_aim_position
+		last_aim_position = event.position
 		var sens := float(SaveManager.get_setting("aim_sensitivity", 1.0))
-		camera.aim_by(event.relative, sens * lerpf(0.0015, 0.0007, camera.draw_ratio))
-		if not aimed:
+		camera.aim_by(motion, sens * lerpf(0.0015, 0.0007, camera.draw_ratio))
+		if not aimed and not motion.is_zero_approx():
 			aimed = true
 			queue_redraw()
 	elif event.index == bow_id and over_cancel:
