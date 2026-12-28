@@ -114,6 +114,9 @@ func _make_medieval_style(bg: Color, border: Color, radius: int = 14) -> StyleBo
 func _make_backdrop(alpha: float = 0.72) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.set_anchors_preset(Control.PRESET_FULL_RECT)
+	if GameConfig.android_ui:
+		p.theme = Theme.new()
+		p.theme.default_font_size = 26
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.08, 0.06, 0.05, alpha)
 	sb.content_margin_left = 40
@@ -127,8 +130,8 @@ func _make_backdrop(alpha: float = 0.72) -> PanelContainer:
 func _make_button(text: String, cb: Callable, min_w: float = 280.0) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(min_w, 54)
-	b.add_theme_font_size_override("font_size", 20)
+	b.custom_minimum_size = Vector2(roundf(min_w * 1.45), 80) if GameConfig.android_ui else Vector2(min_w, 54)
+	b.add_theme_font_size_override("font_size", 30 if GameConfig.android_ui else 20)
 	b.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
 	b.add_theme_stylebox_override("normal", _make_medieval_style(Color(0.24, 0.16, 0.10, 0.95), Color(0.76, 0.58, 0.28), 12))
 	b.add_theme_stylebox_override("hover", _make_medieval_style(Color(0.34, 0.22, 0.13, 0.98), Color(0.96, 0.78, 0.34), 12))
@@ -217,7 +220,7 @@ func _build_levels() -> void:
 
 	var grid := GridContainer.new()
 	var vp_w := get_viewport().get_visible_rect().size.x
-	grid.columns = maxi(2, mini(5, int(vp_w / 240.0)))
+	grid.columns = maxi(2, mini(5, int((vp_w - 100.0) / 302.0) if GameConfig.android_ui else int(vp_w / 240.0)))
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
@@ -230,7 +233,7 @@ func _build_levels() -> void:
 		var rating := LocalizationManager.t("level_star_rating", {"stars": stars})
 		var bname := LocalizationManager.t("biome_" + str(lvl["biome"]))
 		var btn := _make_button("%d\n%s\n%s" % [id, bname.substr(0, 12), rating], func(): _try_start_level(id), 210.0)
-		btn.custom_minimum_size = Vector2(210, 96)
+		btn.custom_minimum_size = Vector2(290, 148) if GameConfig.android_ui else Vector2(210, 96)
 		btn.disabled = (id > unlocked)
 		grid.add_child(btn)
 
@@ -258,7 +261,7 @@ func _build_help() -> void:
 	scroll.add_child(content)
 
 	var sections := [
-		["help_controls_title", "help_controls_body"],
+		["help_controls_title", "help_android" if GameConfig.android_ui else "help_controls_body"],
 		["help_ballistics_title", "help_ballistics_body"],
 		["help_scoring_title", "help_scoring_body"],
 		["help_attempts_title", "help_attempts_body"]
@@ -266,13 +269,13 @@ func _build_help() -> void:
 	for s in sections:
 		var h := Label.new()
 		h.text = LocalizationManager.t(s[0])
-		h.add_theme_font_size_override("font_size", 22)
+		h.add_theme_font_size_override("font_size", 30 if GameConfig.android_ui else 22)
 		h.add_theme_color_override("font_color", Color(0.95, 0.78, 0.30))
 		content.add_child(h)
 		var body := Label.new()
 		body.text = LocalizationManager.t(s[1])
 		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		body.add_theme_font_size_override("font_size", 18)
+		body.add_theme_font_size_override("font_size", 25 if GameConfig.android_ui else 18)
 		content.add_child(body)
 
 func _build_settings() -> void:
@@ -289,13 +292,22 @@ func _build_settings() -> void:
 	top.add_child(hdr)
 	vbox.add_child(top)
 
+	if GameConfig.android_ui:
+		var scroll := ScrollContainer.new()
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		vbox.add_child(scroll)
+		vbox = VBoxContainer.new()
+		vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		vbox.add_theme_constant_override("separation", 10)
+		scroll.add_child(vbox)
+
 	var lang_row := HBoxContainer.new()
 	var lang_lbl := Label.new()
 	lang_lbl.text = LocalizationManager.t("settings_language")
 	lang_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lang_row.add_child(lang_lbl)
 	var lang_opt := OptionButton.new()
-	lang_opt.custom_minimum_size = Vector2(220, 44)
+	lang_opt.custom_minimum_size = Vector2(320, 68) if GameConfig.android_ui else Vector2(220, 44)
 	var sel_idx := 0
 	for i in range(LocalizationManager.available_languages.size()):
 		var code := LocalizationManager.available_languages[i]
@@ -317,11 +329,16 @@ func _build_settings() -> void:
 	]
 	for item in toggles:
 		var row := HBoxContainer.new()
-		var lbl := Label.new()
-		lbl.text = LocalizationManager.t(item[0])
-		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(lbl)
 		var cb := CheckButton.new()
+		if GameConfig.android_ui:
+			cb.custom_minimum_size = Vector2(120, 60)
+			cb.text = LocalizationManager.t(item[0])
+			cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		else:
+			var lbl := Label.new()
+			lbl.text = LocalizationManager.t(item[0])
+			lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(lbl)
 		cb.button_pressed = bool(SaveManager.get_setting(item[1], item[1] != "left_handed"))
 		var setting_key: String = item[1]
 		cb.toggled.connect(func(v):
@@ -342,7 +359,7 @@ func _build_settings() -> void:
 	slider.max_value = 2.0
 	slider.step = 0.1
 	slider.value = float(SaveManager.get_setting("aim_sensitivity", 1.0))
-	slider.custom_minimum_size = Vector2(220, 36)
+	slider.custom_minimum_size = Vector2(420, 64) if GameConfig.android_ui else Vector2(220, 36)
 	slider.value_changed.connect(func(v): SaveManager.set_setting("aim_sensitivity", v))
 	sens_row.add_child(slider)
 	vbox.add_child(sens_row)
@@ -353,7 +370,7 @@ func _build_settings() -> void:
 	q_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	q_row.add_child(q_lbl)
 	var q_opt := OptionButton.new()
-	q_opt.custom_minimum_size = Vector2(220, 44)
+	q_opt.custom_minimum_size = Vector2(320, 68) if GameConfig.android_ui else Vector2(220, 44)
 	var q_codes := ["low", "medium", "high"]
 	var cur_q := str(SaveManager.get_setting("graphics_quality", "medium"))
 	for i in range(q_codes.size()):
@@ -394,7 +411,7 @@ func _build_hud() -> void:
 	_hud_barrel_pill = _make_hud_pill(hud_panel, Color(0.34, 0.22, 0.06, 0.90))
 	_hud_barrel_pill.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_hud_barrel_pill.offset_top = 16
-	_hud_barrel_pill.offset_right = -92
+	_hud_barrel_pill.offset_right = -118 if GameConfig.android_ui else -92
 	_hud_barrel_pill.offset_left = -336
 	_hud_barrel_pill.visible = false
 	_hud_barrel_lbl = Label.new()
@@ -448,17 +465,17 @@ func _build_hud() -> void:
 	# 2D Target Closeup Impact Diagram in top-right (shows exact hit point)
 	_hit_diagram = HitDiagramScript.new()
 	_hit_diagram.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_hit_diagram.offset_left = -182
-	_hit_diagram.offset_top = 84
-	_hit_diagram.offset_right = -20
-	_hit_diagram.offset_bottom = 246
+	_hit_diagram.offset_left = -350 if GameConfig.android_ui else -182
+	_hit_diagram.offset_top = 104 if GameConfig.android_ui else 84
+	_hit_diagram.offset_right = -188 if GameConfig.android_ui else -20
+	_hit_diagram.offset_bottom = 266 if GameConfig.android_ui else 246
 	_hit_diagram.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hit_diagram.visible = false
 	hud_panel.add_child(_hit_diagram)
 
 	var menu_btn := _make_button("II", func(): _open_pause(), 58.0)
 	menu_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	menu_btn.offset_left = -78
+	menu_btn.offset_left = -106 if GameConfig.android_ui else -78
 	menu_btn.offset_top = 16
 	menu_btn.offset_right = -20
 	menu_btn.offset_bottom = 68

@@ -3,6 +3,7 @@ extends Node
 # Set to true locally in the editor to test Paid edition behavior without exporting.
 @export var debug_force_paid: bool = false
 
+var android_ui := OS.has_feature("android")
 var levels: Array = []
 
 func _ready() -> void:

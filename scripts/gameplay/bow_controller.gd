@@ -25,13 +25,14 @@ var _top_tip := Vector3(0.0, 0.58, 0.12)
 var _bot_tip := Vector3(0.0, -0.58, 0.12)
 var _draw_source: String = "" # "" | "mouse" | "touch"
 var _recoil: float = 0.0
+var _relax_ratio := 0.0
 var is_touch_mode: bool = false
 var fatigued: bool = false
 
 func _ready() -> void:
 	fov = 60.0
 	position = Vector3(0.0, 1.68, 0.0)
-	is_touch_mode = OS.has_feature("android") or DisplayServer.is_touchscreen_available()
+	is_touch_mode = GameConfig.android_ui or DisplayServer.is_touchscreen_available()
 	_build_first_person_bow()
 
 func _build_first_person_bow() -> void:
@@ -218,6 +219,7 @@ func reset_aim() -> void:
 	draw_ratio = 0.0
 	_hold_time = 0.0
 	_recoil = 0.0
+	_relax_ratio = 0.0
 	rotation = Vector3(_pitch, _yaw, 0.0)
 	_update_bowstring(0.0)
 	emit_signal("draw_changed", 0.0, false)
@@ -233,11 +235,12 @@ func set_aim_active(enabled: bool) -> void:
 
 func cancel_draw() -> void:
 	if is_drawing:
+		_relax_ratio = draw_ratio if GameConfig.android_ui else 0.0
 		is_drawing = false
 		_draw_source = ""
 		draw_ratio = 0.0
 		_hold_time = 0.0
-		_update_bowstring(0.0)
+		_update_bowstring(_relax_ratio)
 		emit_signal("draw_changed", 0.0, false)
 
 func _set_touch_mode(touch: bool) -> void:
@@ -286,6 +289,7 @@ func aim_by(motion: Vector2, sensitivity: float) -> void:
 	_pitch = clampf(_pitch - motion.y * sensitivity, -0.25, 0.45)
 
 func begin_draw(source: String) -> void:
+	_relax_ratio = 0.0
 	_draw_source = source
 	is_drawing = true
 	fatigued = false
@@ -348,9 +352,10 @@ func _process(delta: float) -> void:
 		_pitch = clampf(_pitch + gyro.x * delta * 0.45, -0.25, 0.45)
 
 	rotation = Vector3(_pitch + sway_y + _recoil * 0.015, _yaw + sway_x, 0.0)
-	var target_fov := lerpf(60.0, 39.0, draw_ratio) if is_drawing else 60.0
-	fov = lerpf(fov, target_fov, delta * 8.0)
-	_update_bowstring(draw_ratio)
+	var target_fov := lerpf(60.0, 32.0 if GameConfig.android_ui else 39.0, draw_ratio)
+	fov = lerpf(fov, target_fov, minf(delta * 8.0, 1.0))
+	_relax_ratio = move_toward(_relax_ratio, 0.0, delta * 5.0)
+	_update_bowstring(maxf(draw_ratio, _relax_ratio))
 	if _bow_node != null:
 		var idle_bob := sin(Time.get_ticks_msec() * 0.002) * 0.006
 		_bow_node.position = Vector3(0.24, -0.14 + idle_bob - _recoil * 0.025, -0.56 + _recoil * 0.035)

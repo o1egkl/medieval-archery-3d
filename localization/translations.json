@@ -212,6 +212,10 @@
       "en": "1. Controls & Shooting",
       "ru": "1. Управление и стрельба"
     },
+    "help_android": {
+      "en": "Move the stick or swipe to aim. Push the stick farther to turn faster. Hold the bow with your other thumb to zoom in and aim more precisely. Release to shoot or slide up to the red cross to cancel without using an arrow. Sway starts after 3.5 seconds. Left-handed mode swaps the controls.",
+      "ru": "Наводите джойстиком или ведите пальцем по экрану. Чем сильнее отклонён джойстик, тем быстрее поворот. Зажмите лук другим пальцем для приближения и точной наводки. Отпустите для выстрела или проведите вверх до красного крестика, чтобы отменить натяжение и сохранить стрелу. Через 3,5 секунды руки начнут дрожать. В режиме для левшей лук и джойстик меняются местами."
+    },
     "help_controls_body": {
       "en": "Desktop: Move the mouse freely to aim. Hold Left Mouse Button (LMB) to draw and release to fire. Press Right Mouse Button (RMB), Space, or R while holding to relax the bow without spending an arrow.\nOn mobile, drag on the field to aim. Hold the bow with another finger and release to fire. Slide onto the cross to cancel. Sway starts after 3.5 s.",
       "ru": "ПК / браузер: свободно двигайте мышью для наведения. Зажмите ЛКМ для натяжения и отпустите для выстрела. Чтобы снять тетиву без траты стрелы — нажмите ПКМ, Пробел или R, не отпуская ЛКМ.\nНа телефоне ведите пальцем по полю, чтобы прицелиться. Другим пальцем удерживайте кнопку лука и отпустите для выстрела. Для отмены сдвиньте палец на крестик. Через 3,5 с руки начнут дрожать."
@@ -263,6 +267,10 @@
     "touch_cancel": {
       "en": "Cancel",
       "ru": "Отмена"
+    },
+    "touch_stick": {
+      "en": "Aim with the stick or swipe",
+      "ru": "Наводите джойстиком или свайпом"
     },
     "touch_aim": {
       "en": "Drag to aim",
