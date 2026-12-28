@@ -15,6 +15,7 @@ var data: Dictionary = {
 		"gyro_enabled": false,
 		"left_handed": false,
 		"touch_learned": false,
+		"show_fps": false,
 		"aim_sensitivity": 1.0,
 		"graphics_quality": "medium"
 	},

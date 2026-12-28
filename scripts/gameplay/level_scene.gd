@@ -147,7 +147,12 @@ func _build_biome(biome: String) -> void:
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-34.0, 32.0, 0.0)
 	var quality := str(SaveManager.get_setting("graphics_quality", "medium"))
-	light.shadow_enabled = (quality != "low")
+	var mobile := GameConfig.android_ui
+	var lightweight := mobile and quality != "high"
+	light.shadow_enabled = quality != "low" and not lightweight
+	if mobile and light.shadow_enabled:
+		light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		light.directional_shadow_max_distance = 45.0
 
 	var ground_tint := Color(1.0, 1.0, 1.0)
 	match biome:
@@ -184,7 +189,7 @@ func _build_biome(biome: String) -> void:
 	env.ambient_light_energy = 0.30 if biome != "fortress" else 0.26
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = 0.94
-	env.glow_enabled = (biome == "fortress" and quality != "low")
+	env.glow_enabled = biome == "fortress" and quality != "low" and not lightweight
 	env.glow_intensity = 0.14
 	env.glow_bloom = 0.0
 	env.glow_hdr_threshold = 1.4
@@ -205,7 +210,7 @@ func _build_biome(biome: String) -> void:
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(140.0, 180.0)
 	gmesh.mesh = pm
-	gmesh.material_override = PbrAssets.make_ground_shader_material(ground_tint)
+	gmesh.material_override = PbrAssets.make_ground_shader_material(ground_tint, lightweight)
 	ground.add_child(gmesh)
 	var gcol := CollisionShape3D.new()
 	var gshape := BoxShape3D.new()
@@ -218,7 +223,10 @@ func _build_biome(biome: String) -> void:
 
 	# 3D grass tufts scattered via MultiMeshInstance3D (lightweight & lush)
 	if quality != "low":
-		_build_grass_tufts(1400 if quality == "high" else 850, ground_tint)
+		var tufts := 1400 if quality == "high" else 850
+		if mobile:
+			tufts = 700 if quality == "high" else 350
+		_build_grass_tufts(tufts, ground_tint)
 
 	# Rolling medieval green hills on the horizon
 	var hill_mat := PbrAssets.get_pbr_material("grass", Vector3(8.0, 4.0, 1.0), Color(0.46, 0.64, 0.34) * ground_tint)
@@ -229,6 +237,9 @@ func _build_biome(biome: String) -> void:
 	]:
 		var hill := MeshInstance3D.new()
 		var sm := SphereMesh.new()
+		if mobile:
+			sm.radial_segments = 32
+			sm.rings = 12
 		sm.radius = 1.0
 		sm.height = 2.0
 		hill.mesh = sm
@@ -276,6 +287,8 @@ func _build_biome(biome: String) -> void:
 			if quality != "low":
 				var rain := CPUParticles3D.new()
 				rain.amount = 140 if quality == "high" else 70
+				if mobile:
+					rain.amount = 70 if quality == "high" else 35
 				rain.lifetime = 1.4
 				rain.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 				rain.emission_box_extents = Vector3(18.0, 1.0, 28.0)
@@ -342,11 +355,36 @@ func _place_glb(res_path: String, pos: Vector3, rot_y_deg: float = 0.0, scl: flo
 	return node
 
 func _build_fences() -> void:
+	# The fence GLB has a single mesh. Batch each side independently for culling.
+	var source: Node3D
+	var section: MeshInstance3D
+	if GameConfig.android_ui:
+		source = ModelLoader.instantiate_glb("res://assets/models/fence.glb")
+		if source != null:
+			section = source as MeshInstance3D
+			if section == null:
+				section = source.find_child("fence", true, false) as MeshInstance3D
 	for side: float in [-1.0, 1.0]:
 		var x: float = side * 9.5
+		var batch: MultiMesh
+		if section != null:
+			batch = MultiMesh.new()
+			batch.transform_format = MultiMesh.TRANSFORM_3D
+			batch.mesh = section.mesh
+			batch.instance_count = 18
+			var row := MultiMeshInstance3D.new()
+			row.multimesh = batch
+			row.material_override = section.material_override
+			_env_root.add_child(row)
 		for i in range(18):
 			var z: float = -6.0 - float(i) * 3.6
-			_place_glb("res://assets/models/fence.glb", Vector3(x, 0.0, z), 90.0, 3.6)
+			if batch != null:
+				var basis := Basis(Vector3.UP, PI / 2.0).scaled(Vector3.ONE * 3.6)
+				batch.set_instance_transform(i, Transform3D(basis, Vector3(x, 0.0, z)))
+			else:
+				_place_glb("res://assets/models/fence.glb", Vector3(x, 0.0, z), 90.0, 3.6)
+	if source != null:
+		source.free()
 
 func _build_wind_flags() -> void:
 	_cloth_wind = wind_speed
@@ -357,6 +395,9 @@ func _build_wind_flags() -> void:
 		for dist: float in [16.0, 32.0, 48.0]:
 			var pole := MeshInstance3D.new()
 			var pcyl := CylinderMesh.new()
+			if GameConfig.android_ui:
+				pcyl.radial_segments = 8
+				pcyl.rings = 0
 			pcyl.top_radius = 0.06
 			pcyl.bottom_radius = 0.08
 			pcyl.height = 5.4
@@ -507,6 +548,9 @@ func _build_torch(pos: Vector3) -> void:
 
 	var flame := MeshInstance3D.new()
 	var fm := SphereMesh.new()
+	if GameConfig.android_ui:
+		fm.radial_segments = 12
+		fm.rings = 6
 	fm.radius = 0.22
 	fm.height = 0.44
 	flame.mesh = fm
@@ -602,8 +646,10 @@ func _process(delta: float) -> void:
 			_emit_hud()
 
 	if float(level_cfg.get("time_limit_sec", 0)) > 0.0:
+		var previous_second := ceili(time_left)
 		time_left = maxf(0.0, time_left - delta)
-		_emit_hud()
+		if ceili(time_left) != previous_second:
+			_emit_hud()
 		if time_left <= 0.0:
 			_finish_level()
 

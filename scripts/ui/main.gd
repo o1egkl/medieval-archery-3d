@@ -31,6 +31,7 @@ var _hud_combo_pill: PanelContainer
 var _hud_barrel_pill: PanelContainer
 var _cancel_btn: Button
 var _touch_controls: Control
+var _fps_label: Label
 
 func _ready() -> void:
 	level_scene = LevelSceneScript.new()
@@ -56,6 +57,12 @@ func _apply_graphics_quality() -> void:
 	if vp == null:
 		return
 	var q := str(SaveManager.get_setting("graphics_quality", "medium"))
+	if GameConfig.android_ui:
+		Engine.max_fps = 60
+		# Scale only the 3D scene. CanvasLayer stays at display resolution.
+		vp.scaling_3d_scale = 0.60 if q == "low" else (1.0 if q == "high" else 0.75)
+		vp.msaa_3d = Viewport.MSAA_2X if q == "high" else Viewport.MSAA_DISABLED
+		return
 	match q:
 		"low":
 			vp.msaa_3d = Viewport.MSAA_DISABLED
@@ -298,7 +305,7 @@ func _build_settings() -> void:
 		vbox.add_child(scroll)
 		vbox = VBoxContainer.new()
 		vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		vbox.add_theme_constant_override("separation", 10)
+		vbox.add_theme_constant_override("separation", 7)
 		scroll.add_child(vbox)
 
 	var lang_row := HBoxContainer.new()
@@ -307,7 +314,7 @@ func _build_settings() -> void:
 	lang_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lang_row.add_child(lang_lbl)
 	var lang_opt := OptionButton.new()
-	lang_opt.custom_minimum_size = Vector2(320, 68) if GameConfig.android_ui else Vector2(220, 44)
+	lang_opt.custom_minimum_size = Vector2(320, 60) if GameConfig.android_ui else Vector2(220, 44)
 	var sel_idx := 0
 	for i in range(LocalizationManager.available_languages.size()):
 		var code := LocalizationManager.available_languages[i]
@@ -327,11 +334,13 @@ func _build_settings() -> void:
 		["settings_gyro", "gyro_enabled"],
 		["settings_left", "left_handed"]
 	]
+	if GameConfig.android_ui:
+		toggles.append(["settings_fps", "show_fps"])
 	for item in toggles:
 		var row := HBoxContainer.new()
 		var cb := CheckButton.new()
 		if GameConfig.android_ui:
-			cb.custom_minimum_size = Vector2(120, 60)
+			cb.custom_minimum_size = Vector2(120, 54)
 			cb.text = LocalizationManager.t(item[0])
 			cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		else:
@@ -339,12 +348,14 @@ func _build_settings() -> void:
 			lbl.text = LocalizationManager.t(item[0])
 			lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(lbl)
-		cb.button_pressed = bool(SaveManager.get_setting(item[1], item[1] != "left_handed"))
+		cb.button_pressed = bool(SaveManager.get_setting(item[1], item[1] not in ["left_handed", "show_fps"]))
 		var setting_key: String = item[1]
 		cb.toggled.connect(func(v):
 			SaveManager.set_setting(setting_key, v)
 			if setting_key == "music_enabled":
 				AudioManager.sync_ambient_state()
+			elif setting_key == "show_fps":
+				_fps_label.visible = v
 		)
 		row.add_child(cb)
 		vbox.add_child(row)
@@ -370,7 +381,7 @@ func _build_settings() -> void:
 	q_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	q_row.add_child(q_lbl)
 	var q_opt := OptionButton.new()
-	q_opt.custom_minimum_size = Vector2(320, 68) if GameConfig.android_ui else Vector2(220, 44)
+	q_opt.custom_minimum_size = Vector2(320, 60) if GameConfig.android_ui else Vector2(220, 44)
 	var q_codes := ["low", "medium", "high"]
 	var cur_q := str(SaveManager.get_setting("graphics_quality", "medium"))
 	for i in range(q_codes.size()):
@@ -380,6 +391,8 @@ func _build_settings() -> void:
 	q_opt.item_selected.connect(func(idx):
 		SaveManager.set_setting("graphics_quality", q_codes[idx])
 		_apply_graphics_quality()
+		if GameConfig.android_ui:
+			level_scene.show_menu_backdrop()
 	)
 	q_row.add_child(q_opt)
 	vbox.add_child(q_row)
@@ -449,6 +462,26 @@ func _build_hud() -> void:
 	_hud_arrows_lbl.add_theme_font_size_override("font_size", 22)
 	_hud_arrows_lbl.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
 	arrows_pill.add_child(_hud_arrows_lbl)
+	if GameConfig.android_ui:
+		_fps_label = Label.new()
+		_fps_label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		_fps_label.offset_left = -155
+		_fps_label.offset_top = -62
+		_fps_label.offset_right = -20
+		_fps_label.offset_bottom = -18
+		_fps_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_fps_label.add_theme_font_size_override("font_size", 22)
+		_fps_label.add_theme_constant_override("outline_size", 6)
+		_fps_label.visible = bool(SaveManager.get_setting("show_fps", false))
+		hud_panel.add_child(_fps_label)
+		var timer := Timer.new()
+		timer.wait_time = 0.5
+		timer.timeout.connect(func():
+			if _fps_label.is_visible_in_tree():
+				_fps_label.text = "%d FPS" % Engine.get_frames_per_second()
+		)
+		_fps_label.add_child(timer)
+		timer.start()
 
 	_hud_feedback_pill = _make_hud_pill(hud_panel, Color(0.14, 0.10, 0.07, 0.88))
 	_hud_feedback_pill.set_anchors_preset(Control.PRESET_CENTER_TOP)

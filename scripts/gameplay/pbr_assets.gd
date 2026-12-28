@@ -58,16 +58,18 @@ static func get_pbr_material(name_key: String, uv_scale: Vector3 = Vector3.ONE, 
 	_mat_cache[cache_id] = mat
 	return mat
 
-static func make_ground_shader_material(biome_tint: Color) -> ShaderMaterial:
+static func make_ground_shader_material(biome_tint: Color, lightweight: bool) -> ShaderMaterial:
 	var sh: Shader = load("res://assets/shaders/ground_blend.gdshader")
 	var mat := ShaderMaterial.new()
 	mat.shader = sh
 	mat.set_shader_parameter("grass_albedo", _load_tex("res://assets/textures/grass_albedo.jpg"))
-	mat.set_shader_parameter("grass_normal", _load_tex("res://assets/textures/grass_normal.jpg"))
-	mat.set_shader_parameter("grass_roughness", _load_tex("res://assets/textures/grass_roughness.jpg"))
 	mat.set_shader_parameter("dirt_albedo", _load_tex("res://assets/textures/dirt_albedo.jpg"))
-	mat.set_shader_parameter("dirt_normal", _load_tex("res://assets/textures/dirt_normal.jpg"))
-	mat.set_shader_parameter("dirt_roughness", _load_tex("res://assets/textures/dirt_roughness.jpg"))
+	mat.set_shader_parameter("lightweight", lightweight)
+	if not lightweight:
+		mat.set_shader_parameter("grass_normal", _load_tex("res://assets/textures/grass_normal.jpg"))
+		mat.set_shader_parameter("grass_roughness", _load_tex("res://assets/textures/grass_roughness.jpg"))
+		mat.set_shader_parameter("dirt_normal", _load_tex("res://assets/textures/dirt_normal.jpg"))
+		mat.set_shader_parameter("dirt_roughness", _load_tex("res://assets/textures/dirt_roughness.jpg"))
 	mat.set_shader_parameter("grass_tint", Color(0.56, 0.82, 0.42) * biome_tint)
 	mat.set_shader_parameter("dirt_tint", Color(0.74, 0.63, 0.48) * biome_tint)
 	mat.set_shader_parameter("uv_scale", 30.0)

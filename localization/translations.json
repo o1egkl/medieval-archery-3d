@@ -188,6 +188,10 @@
       "en": "Aim Sensitivity",
       "ru": "Чувствительность прицела"
     },
+    "settings_fps": {
+      "en": "Show FPS",
+      "ru": "Показывать FPS"
+    },
     "settings_quality": {
       "en": "Graphics Quality",
       "ru": "Качество графики"

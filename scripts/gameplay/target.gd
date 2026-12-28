@@ -65,6 +65,9 @@ func _build_mesh() -> void:
 		# Vertical facing golden halo framing the barrel toward the archer
 		var halo := MeshInstance3D.new()
 		var hm := TorusMesh.new()
+		if GameConfig.android_ui:
+			hm.rings = 32
+			hm.ring_segments = 8
 		hm.inner_radius = radius * 0.92
 		hm.outer_radius = radius * 1.10
 		halo.mesh = hm
@@ -177,6 +180,9 @@ func _build_mesh() -> void:
 		rm.bottom_radius = radius * float(rs["scale"])
 		rm.height = 0.012
 		rm.radial_segments = 32
+		if GameConfig.android_ui:
+			rm.rings = 0
+			rm.cap_bottom = false
 		ring.mesh = rm
 		ring.rotation_degrees.x = 90.0
 		ring.position.z = float(rs["z"])

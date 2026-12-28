@@ -13,6 +13,7 @@ uniform vec4 grass_tint : source_color = vec4(0.85, 1.05, 0.72, 1.0);
 uniform vec4 dirt_tint : source_color = vec4(1.0, 0.94, 0.84, 1.0);
 uniform float uv_scale = 26.0;
 uniform float path_half_width = 0.036;
+uniform bool lightweight = false;
 
 float hash21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -44,12 +45,16 @@ void fragment() {
 	vec3 d_col = texture(dirt_albedo, tiled_uv * 1.15).rgb * dirt_tint.rgb;
 	ALBEDO = mix(g_col, d_col, dirt_mask);
 
-	vec3 g_n = texture(grass_normal, tiled_uv).rgb;
-	vec3 d_n = texture(dirt_normal, tiled_uv * 1.15).rgb;
-	NORMAL_MAP = mix(g_n, d_n, dirt_mask);
-	NORMAL_MAP_DEPTH = 0.85;
-
-	float g_r = texture(grass_roughness, tiled_uv).r;
-	float d_r = texture(dirt_roughness, tiled_uv * 1.15).r;
-	ROUGHNESS = clamp(mix(g_r, d_r, dirt_mask), 0.55, 0.98);
+	if (lightweight) {
+		NORMAL_MAP = vec3(0.5, 0.5, 1.0);
+		ROUGHNESS = 0.88;
+	} else {
+		vec3 g_n = texture(grass_normal, tiled_uv).rgb;
+		vec3 d_n = texture(dirt_normal, tiled_uv * 1.15).rgb;
+		NORMAL_MAP = mix(g_n, d_n, dirt_mask);
+		NORMAL_MAP_DEPTH = 0.85;
+		float g_r = texture(grass_roughness, tiled_uv).r;
+		float d_r = texture(dirt_roughness, tiled_uv * 1.15).r;
+		ROUGHNESS = clamp(mix(g_r, d_r, dirt_mask), 0.55, 0.98);
+	}
 }

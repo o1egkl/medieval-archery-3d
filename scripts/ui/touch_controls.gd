@@ -76,6 +76,7 @@ func _input(event: InputEvent) -> void:
 		var rise: float = bow_start.y - event.position.y
 		var aligned: bool = absf(event.position.x - bow.x) <= 90.0
 		cancel_glow = smoothstep(0.0, 110.0, rise) if aligned else 0.0
+		queue_redraw()
 		over_cancel = over_cancel or (aligned and rise >= 84.0 and event.position.y <= bow.y - BOW_SWIPE_RISE)
 	# Own each gesture until release, even if the finger crosses another button.
 	if event is InputEventScreenTouch:

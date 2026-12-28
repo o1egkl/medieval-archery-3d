@@ -86,6 +86,9 @@ func _build_first_person_bow() -> void:
 		cm.bottom_radius = thick
 		cm.height = p0.distance_to(p1) + 0.008
 		cm.radial_segments = 14
+		if GameConfig.android_ui:
+			cm.rings = 0
+			cm.radial_segments = 10
 		seg.mesh = cm
 		seg.position = (p0 + p1) * 0.5
 		var dir := (p1 - p0).normalized()
@@ -104,6 +107,9 @@ func _build_first_person_bow() -> void:
 		var rm := TorusMesh.new()
 		rm.inner_radius = 0.018
 		rm.outer_radius = 0.025
+		if GameConfig.android_ui:
+			rm.rings = 16
+			rm.ring_segments = 8
 		ring.mesh = rm
 		ring.position = Vector3(0.0, ry, 0.004)
 		ring.material_override = bronze_mat
@@ -115,6 +121,9 @@ func _build_first_person_bow() -> void:
 		var fm := CapsuleMesh.new()
 		fm.radius = 0.011
 		fm.height = 0.068
+		if GameConfig.android_ui:
+			fm.radial_segments = 12
+			fm.rings = 4
 		finger.mesh = fm
 		finger.position = Vector3(-0.006, -0.045 + float(fi) * 0.024, 0.004)
 		finger.rotation_degrees = Vector3(0.0, 0.0, 90.0)
@@ -125,6 +134,9 @@ func _build_first_person_bow() -> void:
 	var thm := CapsuleMesh.new()
 	thm.radius = 0.012
 	thm.height = 0.062
+	if GameConfig.android_ui:
+		thm.radial_segments = 12
+		thm.rings = 4
 	thumb.mesh = thm
 	thumb.position = Vector3(-0.026, 0.036, 0.018)
 	thumb.rotation_degrees = Vector3(32.0, 12.0, 18.0)
@@ -141,6 +153,9 @@ func _build_first_person_bow() -> void:
 		sc.top_radius = 0.0024
 		sc.bottom_radius = 0.0024
 		sc.height = 1.0
+		if GameConfig.android_ui:
+			sc.rings = 0
+			sc.radial_segments = 6
 		s.mesh = sc
 		s.material_override = str_mat
 		_bow_node.add_child(s)
@@ -152,6 +167,9 @@ func _build_first_person_bow() -> void:
 	sm.top_radius = 0.006
 	sm.bottom_radius = 0.006
 	sm.height = 0.78
+	if GameConfig.android_ui:
+		sm.rings = 0
+		sm.radial_segments = 10
 	shaft.mesh = sm
 	shaft.rotation_degrees.x = 90.0
 	shaft.material_override = wood_mat
@@ -162,6 +180,9 @@ func _build_first_person_bow() -> void:
 	hm.top_radius = 0.001
 	hm.bottom_radius = 0.016
 	hm.height = 0.085
+	if GameConfig.android_ui:
+		hm.rings = 0
+		hm.radial_segments = 12
 	head.mesh = hm
 	head.rotation_degrees.x = -90.0
 	head.position = Vector3(0.0, 0.0, -0.43)
@@ -187,6 +208,9 @@ func _build_first_person_bow() -> void:
 
 	_nocked_arrow.position = Vector3(-0.032, 0.055, -0.18)
 	_bow_node.add_child(_nocked_arrow)
+	if GameConfig.android_ui:
+		for part in _bow_node.find_children("*", "MeshInstance3D", true, false):
+			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_update_bowstring(0.0)
 
 func _update_bowstring(ratio: float) -> void:
@@ -340,7 +364,9 @@ func _process(delta: float) -> void:
 		fatigued = _hold_time > FATIGUE_START_SEC
 		if not was_full and draw_ratio >= 1.0 and _draw_source == "touch":
 			AudioManager.vibrate(35)
-		emit_signal("draw_changed", draw_ratio, true)
+		# At full draw only the fatigue warning still animates.
+		if not was_full or fatigued or not GameConfig.android_ui:
+			emit_signal("draw_changed", draw_ratio, true)
 		if _hold_time > FATIGUE_START_SEC:
 			var fatigue := minf(1.0, (_hold_time - FATIGUE_START_SEC) * 0.55)
 			sway_x = sin(_hold_time * 5.2) * 0.018 * fatigue
