@@ -1,7 +1,8 @@
 extends Control
 
 const CANCEL_OFFSET := Vector2(0, -171)
-const CANCEL_RISE := 220.0
+const CANCEL_HINT_GAP := 180.0
+const BOW_SWIPE_RISE := 152.0
 const CANCEL_RADIUS := 68.0
 const GOLD := Color("#f4cc79")
 const INK := Color("#291b15dd")
@@ -49,6 +50,14 @@ func bow_center() -> Vector2:
 		return Vector2(148 if SaveManager.get_setting("left_handed", false) else size.x - 148, size.y - 184)
 	return Vector2(132 if SaveManager.get_setting("left_handed", false) else size.x - 132, size.y - 176)
 
+func _aim_center(bow: Vector2) -> Vector2:
+	return Vector2(size.x - bow.x, bow.y)
+
+func _cancel_center(bow: Vector2) -> Vector2:
+	if GameConfig.android_ui:
+		return _aim_center(bow) + Vector2.UP * CANCEL_HINT_GAP
+	return bow + CANCEL_OFFSET
+
 func _cancel_touch() -> void:
 	camera.cancel_draw()
 	if GameConfig.android_ui:
@@ -61,16 +70,13 @@ func _input(event: InputEvent) -> void:
 		return
 	var bow := bow_center()
 	var android := GameConfig.android_ui
-	var cancel := bow + (Vector2.UP * CANCEL_RISE if android else CANCEL_OFFSET)
-	var over_cancel: bool = event.position.distance_to(cancel) <= 64.0
-	if android:
-		over_cancel = event.position.distance_to(cancel) <= CANCEL_RADIUS
-		if event.index == bow_id:
-			# Also catch fast swipes that skip across the cross between events.
-			var rise: float = bow_start.y - event.position.y
-			var aligned: bool = absf(event.position.x - cancel.x) <= 90.0
-			cancel_glow = smoothstep(0.0, 110.0, rise) if aligned else 0.0
-			over_cancel = aligned and rise >= 84.0 and event.position.y <= cancel.y + CANCEL_RADIUS
+	var over_cancel: bool = event.position.distance_to(_cancel_center(bow)) <= (CANCEL_RADIUS if android else 64.0)
+	if android and event.index == bow_id:
+		# Keep the original upward bow swipe as a one-thumb shortcut.
+		var rise: float = bow_start.y - event.position.y
+		var aligned: bool = absf(event.position.x - bow.x) <= 90.0
+		cancel_glow = smoothstep(0.0, 110.0, rise) if aligned else 0.0
+		over_cancel = over_cancel or (aligned and rise >= 84.0 and event.position.y <= bow.y - BOW_SWIPE_RISE)
 	# Own each gesture until release, even if the finger crosses another button.
 	if event is InputEventScreenTouch:
 		if event.pressed and not event.canceled:
@@ -120,9 +126,7 @@ func _caption(center: Vector2, label: String, pixels: int) -> void:
 
 func _draw_swipe_hint() -> void:
 	# Visual cue only. The same drag gesture works anywhere on the field.
-	var bow := bow_center()
-	var center := Vector2(size.x - bow.x, bow.y)
-	draw_set_transform(center, 0)
+	draw_set_transform(_aim_center(bow_center()), 0)
 	draw_style_box(swipe_background, Rect2(-114, -74, 228, 148))
 	for side in [-1.0, 1.0]:
 		var tip := Vector2(side * 82, -21)
@@ -169,12 +173,8 @@ func _draw() -> void:
 		draw_arc(b, 84, -PI/2, -PI/2 + TAU * ratio, 90, col, 9, true)
 	draw_set_transform(Vector2.ZERO, 0)
 	if drawing:
-		var c := b + CANCEL_OFFSET
+		var c := _cancel_center(bow_center())
 		if android:
-			c = bow_center() + Vector2.UP * CANCEL_RISE
-			var tip := c + Vector2.DOWN * 74
-			draw_dashed_line(bow_center() + Vector2.UP * 103, tip, GOLD, 5, 8)
-			draw_polyline(PackedVector2Array([tip + Vector2(-12, 13), tip, tip + Vector2(12, 13)]), GOLD, 5, true)
 			draw_set_transform(c, 0, Vector2.ONE * 1.2)
 			c = Vector2.ZERO
 		draw_circle(c, 56, Color("#932e26de").lerp(Color("#f33a28"), cancel_glow))

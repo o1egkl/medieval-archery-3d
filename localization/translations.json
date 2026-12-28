@@ -213,8 +213,8 @@
       "ru": "1. Управление и стрельба"
     },
     "help_android": {
-      "en": "Drag anywhere on the field to aim. Stop moving your finger to hold your aim. Hold the bow with your other thumb to zoom in and aim more precisely. Release to shoot or slide up to the red cross to cancel without using an arrow. Sway starts after 3.5 seconds. Left-handed mode swaps the controls.",
-      "ru": "Для прицеливания ведите пальцем по игровому полю. Остановите палец, чтобы прекратить поворот. Зажмите лук другим пальцем для приближения и точной наводки. Отпустите для выстрела или проведите вверх до красного крестика, чтобы отменить натяжение и сохранить стрелу. Через 3,5 секунды руки начнут дрожать. В режиме для левшей лук и подсказка меняются местами."
+      "en": "Drag anywhere on the field to aim. Stop moving your finger to hold your aim. Hold the bow with your other thumb to zoom in and aim more precisely. Release to shoot. To cancel without using an arrow, keep holding the bow and tap the red cross on the opposite side with your other thumb. You can also swipe up from the bow. Sway starts after 3.5 seconds. Left-handed mode swaps the controls.",
+      "ru": "Для прицеливания ведите пальцем по игровому полю. Остановите палец, чтобы прекратить поворот. Зажмите лук другим пальцем для приближения и точной наводки. Отпустите лук для выстрела. Чтобы сохранить стрелу, удерживайте лук и другим пальцем нажмите красный крестик на противоположной стороне экрана. Также можно провести вверх от кнопки лука. Через 3,5 секунды руки начнут дрожать. В режиме для левшей кнопки и подсказка расположены зеркально."
     },
     "help_controls_body": {
       "en": "Desktop: Move the mouse freely to aim. Hold Left Mouse Button (LMB) to draw and release to fire. Press Right Mouse Button (RMB), Space, or R while holding to relax the bow without spending an arrow.\nOn mobile, drag on the field to aim. Hold the bow with another finger and release to fire. Slide onto the cross to cancel. Sway starts after 3.5 s.",
