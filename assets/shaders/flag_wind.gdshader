@@ -3,25 +3,33 @@ render_mode cull_disabled, diffuse_burley;
 
 uniform vec4 flag_color : source_color = vec4(0.82, 0.18, 0.16, 1.0);
 uniform vec4 stripe_color : source_color = vec4(0.95, 0.80, 0.20, 1.0);
-uniform float wind_strength = 0.0;
+uniform vec2 cloth_size = vec2(2.4, 0.72);
+uniform float wind_speed = 0.0;
+uniform float wave_phase = 0.0;
 
 void vertex() {
-	// UV.x == 0 is pinned to the flagpole; UV.x == 1 flutters freely downwind.
-	// Note: flag PlaneMesh is rotated +90 deg on X, so +VERTEX.z points world -Y (downward).
-	float pin = clamp(UV.x, 0.0, 1.0);
-	float w = max(wind_strength, 0.0);
-	float lift = smoothstep(0.0, 4.5, w);
-
-	// Droop downward when wind is calm; lift horizontally as wind rises
-	VERTEX.z += (1.0 - lift) * 0.68 * pin;
-	VERTEX.x -= (1.0 - lift) * 0.42 * pin;
-
-	float speed = 1.1 + w * 0.55;
-	float wave1 = sin(TIME * speed - UV.x * 7.5 + UV.y * 1.8);
-	float wave2 = cos(TIME * speed * 1.6 - UV.x * 13.0) * 0.35;
-	float amp = (0.010 + min(w, 9.0) * 0.024) * pin * pin;
-	VERTEX.y += (wave1 + wave2) * amp;
-	VERTEX.z += sin(TIME * speed * 0.7 - UV.x * 4.5) * amp * 0.35;
+	// Local +Z points down, +X points right. The hoist stays at X = 0.
+	float u = clamp(VERTEX.x / cloth_size.x + 0.5, 0.0, 1.0);
+	float strength = clamp(abs(wind_speed) / 8.0, 0.0, 1.0);
+	float angle = 1.51 * (1.0 - strength) / (1.0 + 1.4 * strength);
+	float drop = sin(angle);
+	float reach = cos(angle);
+	float along = cloth_size.x * u;
+	float across = VERTEX.z;
+	// Fold the width towards the pole in calm air, leaving a visible hanging edge.
+	float fold = smoothstep(0.0, 0.36, u) * drop;
+	float x = along * reach + (0.5 * cloth_size.y - across) * fold;
+	VERTEX.x = wind_speed < 0.0 ? -x : x;
+	// Mirroring reverses the triangle winding on the two-sided mesh.
+	if (wind_speed < 0.0) {
+		NORMAL = -NORMAL;
+	}
+	VERTEX.z = along * drop + across * (1.0 - fold);
+	float wave = sin(wave_phase - u * 7.5 + UV.y * 1.8);
+	float ripple = cos(wave_phase * 1.6 - u * 13.0);
+	float amp = cloth_size.y * strength * u * u;
+	VERTEX.y += (wave + 0.35 * ripple) * amp * 0.28;
+	VERTEX.z += sin(wave_phase * 0.7 - u * 4.5) * amp * 0.09;
 }
 
 void fragment() {

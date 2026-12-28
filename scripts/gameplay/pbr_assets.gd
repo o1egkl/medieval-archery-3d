@@ -73,11 +73,12 @@ static func make_ground_shader_material(biome_tint: Color) -> ShaderMaterial:
 	mat.set_shader_parameter("uv_scale", 30.0)
 	return mat
 
-static func make_flag_shader_material(flag_col: Color, stripe_col: Color, wind_spd: float) -> ShaderMaterial:
+static func make_flag_shader_material(flag_col: Color, stripe_col: Color, size: Vector2, wind_spd: float) -> ShaderMaterial:
 	var sh: Shader = load("res://assets/shaders/flag_wind.gdshader")
 	var mat := ShaderMaterial.new()
 	mat.shader = sh
 	mat.set_shader_parameter("flag_color", flag_col)
 	mat.set_shader_parameter("stripe_color", stripe_col)
-	mat.set_shader_parameter("wind_strength", absf(wind_spd))
+	mat.set_shader_parameter("cloth_size", size)
+	mat.set_shader_parameter("wind_speed", wind_spd)
 	return mat

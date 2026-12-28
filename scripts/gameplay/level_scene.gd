@@ -15,7 +15,8 @@ var camera: Camera3D
 var _env_root: Node3D
 var _targets_root: Node3D
 var _arrows_root: Node3D
-var _flags: Array[Node3D] = []
+var _cloth_wind := 0.0
+var _wave_phase := 0.0
 var _flag_mats: Array[ShaderMaterial] = []
 var _windmill_blades: Node3D
 var is_paused: bool = false
@@ -121,7 +122,8 @@ func set_paused(paused: bool) -> void:
 		arr.set_physics_process(not paused)
 
 func _clear_scene() -> void:
-	_flags.clear()
+	_wind_timer = 0.0
+	_wave_phase = 0.0
 	_flag_mats.clear()
 	_windmill_blades = null
 	for n in _env_root.get_children():
@@ -347,6 +349,7 @@ func _build_fences() -> void:
 			_place_glb("res://assets/models/fence.glb", Vector3(x, 0.0, z), 90.0, 3.6)
 
 func _build_wind_flags() -> void:
+	_cloth_wind = wind_speed
 	var wood_mat := PbrAssets.get_pbr_material("wood", Vector3(1.0, 2.0, 1.0), Color(0.86, 0.76, 0.64))
 	var colors := [Color(0.82, 0.18, 0.16), Color(0.16, 0.40, 0.82), Color(0.92, 0.76, 0.18)]
 	var idx := 0
@@ -362,25 +365,26 @@ func _build_wind_flags() -> void:
 			pole.material_override = wood_mat
 			_env_root.add_child(pole)
 
-			var flag_pivot := Node3D.new()
-			flag_pivot.position = Vector3(side * 9.0, 4.95, -dist)
-			_env_root.add_child(flag_pivot)
-			var flag := MeshInstance3D.new()
-			var fplane := PlaneMesh.new()
-			fplane.size = Vector2(2.4, 0.72)
-			fplane.subdivide_width = 14
-			fplane.subdivide_depth = 3
-			flag.mesh = fplane
-			flag.rotation_degrees.x = 90.0
-			flag.position = Vector3(1.2, 0.0, 0.0)
 			var fcol: Color = colors[idx % colors.size()]
 			var scol: Color = Color(0.96, 0.82, 0.22) if fcol.r > 0.5 else Color(0.95, 0.94, 0.90)
-			var fmat := PbrAssets.make_flag_shader_material(fcol, scol, wind_speed)
-			flag.material_override = fmat
-			_flag_mats.append(fmat)
-			flag_pivot.add_child(flag)
-			_flags.append(flag_pivot)
+			_add_flag(_env_root, Vector3(side * 9.0, 4.95, -dist), Vector2(2.4, 0.72), fcol, scol)
 			idx += 1
+
+func _add_flag(parent: Node3D, anchor: Vector3, size: Vector2, color: Color, stripe: Color) -> void:
+	var cloth := PlaneMesh.new()
+	cloth.size = size
+	cloth.subdivide_width = 20
+	cloth.subdivide_depth = 4
+	var flag := MeshInstance3D.new()
+	flag.mesh = cloth
+	flag.rotation_degrees.x = 90.0
+	flag.position = anchor
+	# Include both wind directions and the hanging cloth in the culling bounds.
+	flag.extra_cull_margin = size.x
+	var mat := PbrAssets.make_flag_shader_material(color, stripe, size, _cloth_wind)
+	flag.material_override = mat
+	_flag_mats.append(mat)
+	parent.add_child(flag)
 
 func _build_pavilion(pos: Vector3, col_a: Color, col_b: Color, tex_key: String) -> void:
 	var root := Node3D.new()
@@ -413,16 +417,15 @@ func _build_pavilion(pos: Vector3, col_a: Color, col_b: Color, tex_key: String) 
 	roof.material_override = tent_mat
 	root.add_child(roof)
 
-	var pennant := MeshInstance3D.new()
-	var pm := BoxMesh.new()
-	pm.size = Vector3(1.4, 0.32, 0.04)
-	pennant.mesh = pm
-	pennant.position = Vector3(0.0, 5.9, 0.0)
-	var pmat := StandardMaterial3D.new()
-	pmat.albedo_color = col_a
-	pennant.material_override = pmat
-	root.add_child(pennant)
-	_flags.append(pennant)
+	var mast := MeshInstance3D.new()
+	var pole := CylinderMesh.new()
+	pole.height = 1.7
+	pole.top_radius = 0.035
+	pole.bottom_radius = 0.05
+	mast.mesh = pole
+	mast.position.y = 6.5
+	root.add_child(mast)
+	_add_flag(root, Vector3(0.0, 7.14, 0.0), Vector2(1.4, 0.32), col_a, col_a)
 
 func _build_castle(pos: Vector3) -> void:
 	var root := Node3D.new()
@@ -572,13 +575,19 @@ func _on_arrow_resolved(hit_info: Dictionary) -> void:
 	_emit_hud()
 	_check_end_condition()
 
+func _update_flags(delta: float) -> void:
+	if _cloth_wind == 0.0 and wind_speed == 0.0:
+		return
+	# Keep the wave continuous as gusts pick up or subside.
+	_cloth_wind = move_toward(_cloth_wind, wind_speed, delta * 14.0)
+	_wave_phase += delta * (1.1 + absf(_cloth_wind) * 0.75)
+	for i in _flag_mats.size():
+		_flag_mats[i].set_shader_parameter("wind_speed", _cloth_wind)
+		_flag_mats[i].set_shader_parameter("wave_phase", _wave_phase + i * 1.73)
+
 func _process(delta: float) -> void:
-	# Animate wind flags & windmill proportionally to actual wind speed
-	var w_abs: float = absf(wind_speed)
-	var sway_amp := 0.015 + minf(w_abs, 8.0) * 0.016
-	var sway_freq := 0.002 + minf(w_abs, 8.0) * 0.0007
-	for f in _flags:
-		f.rotation.y = sin(Time.get_ticks_msec() * sway_freq) * sway_amp + (0.0 if wind_speed >= 0.0 else PI)
+	if not is_paused:
+		_update_flags(delta)
 	if _windmill_blades != null:
 		_windmill_blades.rotation.z -= delta * 0.8
 
@@ -590,8 +599,6 @@ func _process(delta: float) -> void:
 		if _wind_timer >= 7.0:
 			_wind_timer = 0.0
 			wind_speed = randf_range(float(level_cfg.get("wind_min", 0.0)), float(level_cfg.get("wind_max", 0.0))) * wind_dir
-			for fmat in _flag_mats:
-				fmat.set_shader_parameter("wind_strength", absf(wind_speed))
 			_emit_hud()
 
 	if float(level_cfg.get("time_limit_sec", 0)) > 0.0:
