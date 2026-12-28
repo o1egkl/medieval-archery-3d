@@ -121,8 +121,10 @@ func _make_medieval_style(bg: Color, border: Color, radius: int = 14) -> StyleBo
 func _make_backdrop(alpha: float = 0.72) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.set_anchors_preset(Control.PRESET_FULL_RECT)
+	p.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
+	p.theme = Theme.new()
+	p.theme.default_font = LocalizationManager.ui_font
 	if GameConfig.android_ui:
-		p.theme = Theme.new()
 		p.theme.default_font_size = 26
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.08, 0.06, 0.05, alpha)
@@ -226,23 +228,31 @@ func _build_levels() -> void:
 	vbox.add_child(scroll)
 
 	var grid := GridContainer.new()
-	var vp_w := get_viewport().get_visible_rect().size.x
-	grid.columns = maxi(2, mini(5, int((vp_w - 100.0) / 302.0) if GameConfig.android_ui else int(vp_w / 240.0)))
-	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	scroll.add_child(grid)
 
+	var card_width := 290 if GameConfig.android_ui else 210
 	var unlocked := int(SaveManager.data.get("unlocked_level", 1))
 	for lvl in GameConfig.levels:
 		var id := int(lvl["id"])
 		var stars := clampi(int(SaveManager.data["best_stars"].get(str(id), 0)), 0, 3)
 		var rating := LocalizationManager.t("level_star_rating", {"stars": stars})
 		var bname := LocalizationManager.t("biome_" + str(lvl["biome"]))
-		var btn := _make_button("%d\n%s\n%s" % [id, bname.substr(0, 12), rating], func(): _try_start_level(id), 210.0)
+		var btn := _make_button("%d\n%s\n%s" % [id, bname, rating], func(): _try_start_level(id), 210.0)
+		btn.add_theme_font_size_override("font_size", 25 if GameConfig.android_ui else 18)
 		btn.custom_minimum_size = Vector2(290, 148) if GameConfig.android_ui else Vector2(210, 96)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.disabled = (id > unlocked)
 		grid.add_child(btn)
+		card_width = maxi(card_width, ceili(btn.get_combined_minimum_size().x))
+	var fit_columns := func():
+		var space := scroll.size.x - scroll.get_v_scroll_bar().get_combined_minimum_size().x
+		grid.columns = clampi(floori((space + 12.0) / (card_width + 12.0)), 1, 5)
+	scroll.resized.connect(fit_columns)
+	fit_columns.call()
 
 func _build_help() -> void:
 	help_panel = _make_backdrop(0.86)
@@ -314,6 +324,7 @@ func _build_settings() -> void:
 	lang_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lang_row.add_child(lang_lbl)
 	var lang_opt := OptionButton.new()
+	lang_opt.get_popup().add_theme_font_override("font", LocalizationManager.ui_font)
 	lang_opt.custom_minimum_size = Vector2(320, 60) if GameConfig.android_ui else Vector2(220, 44)
 	var sel_idx := 0
 	for i in range(LocalizationManager.available_languages.size()):
@@ -399,6 +410,10 @@ func _build_settings() -> void:
 
 func _build_hud() -> void:
 	hud_panel = Control.new()
+	# HUD anchors and touch controls follow handedness, not reading direction.
+	hud_panel.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	hud_panel.theme = Theme.new()
+	hud_panel.theme.default_font = LocalizationManager.ui_font
 	hud_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hud_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_layer.add_child(hud_panel)
@@ -426,6 +441,7 @@ func _build_hud() -> void:
 	_hud_barrel_pill.offset_top = 16
 	_hud_barrel_pill.offset_right = -118 if GameConfig.android_ui else -92
 	_hud_barrel_pill.offset_left = -336
+	_hud_barrel_pill.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_hud_barrel_pill.visible = false
 	_hud_barrel_lbl = Label.new()
 	_hud_barrel_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -439,14 +455,18 @@ func _build_hud() -> void:
 	wind_pill.offset_top = 16
 	wind_pill.offset_left = -115
 	wind_pill.offset_right = 115
+	wind_pill.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_hud_wind_lbl = Label.new()
 	_hud_wind_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hud_wind_lbl.add_theme_font_size_override("font_size", 22)
 	wind_pill.add_child(_hud_wind_lbl)
 
 	_hud_timer_lbl = Label.new()
-	_hud_timer_lbl.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_hud_timer_lbl.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_hud_timer_lbl.offset_left = -170
+	_hud_timer_lbl.offset_right = 170
 	_hud_timer_lbl.offset_top = 72
+	_hud_timer_lbl.add_theme_constant_override("outline_size", 5)
 	_hud_timer_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hud_timer_lbl.add_theme_font_size_override("font_size", 22)
 	_hud_timer_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.36))
@@ -458,6 +478,7 @@ func _build_hud() -> void:
 	arrows_pill.offset_left = 20
 	arrows_pill.offset_top = -66
 	arrows_pill.offset_bottom = -18
+	arrows_pill.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_hud_arrows_lbl = Label.new()
 	_hud_arrows_lbl.add_theme_font_size_override("font_size", 22)
 	_hud_arrows_lbl.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
@@ -485,9 +506,10 @@ func _build_hud() -> void:
 
 	_hud_feedback_pill = _make_hud_pill(hud_panel, Color(0.14, 0.10, 0.07, 0.88))
 	_hud_feedback_pill.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_hud_feedback_pill.offset_top = 104
+	_hud_feedback_pill.offset_top = 116
 	_hud_feedback_pill.offset_left = -190
 	_hud_feedback_pill.offset_right = 190
+	_hud_feedback_pill.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_hud_feedback_pill.visible = false
 	_hud_feedback_lbl = Label.new()
 	_hud_feedback_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -524,6 +546,7 @@ func _build_hud() -> void:
 	_cancel_btn.offset_top = -76
 	_cancel_btn.offset_right = -20
 	_cancel_btn.offset_bottom = -18
+	_cancel_btn.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_cancel_btn.visible = false
 	hud_panel.add_child(_cancel_btn)
 
@@ -656,7 +679,7 @@ func _on_hud_updated(st: Dictionary) -> void:
 		return
 	_hud_score_lbl.text = LocalizationManager.t("hud_level_score", {"level": st["level_id"], "score": st["score"], "target": st["target_score"]})
 	var w := float(st["wind_speed"])
-	var arrow_sym := ">>" if w > 0.1 else ("<<" if w < -0.1 else "--")
+	var arrow_sym := "→" if w > 0.1 else ("←" if w < -0.1 else "–")
 	_hud_wind_lbl.text = arrow_sym + " " + LocalizationManager.t("hud_wind", {"speed": "%.1f" % absf(w)})
 	_hud_arrows_lbl.text = LocalizationManager.t("hud_arrows", {"left": st["arrows_left"], "total": st["arrows_total"]})
 	_hud_timer_lbl.visible = bool(st["has_timer"])

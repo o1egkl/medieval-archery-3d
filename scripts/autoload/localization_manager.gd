@@ -6,6 +6,7 @@ const JSON_PATH := "res://localization/translations.json"
 
 var available_languages: Array[String] = []
 var current_language: String = "ru"
+var ui_font := FontVariation.new()
 var _strings: Dictionary = {} # key -> { lang: text }
 
 const LANGUAGE_LABELS := {
@@ -13,11 +14,20 @@ const LANGUAGE_LABELS := {
 	"ru": "Русский",
 	"he": "עברית",
 	"es": "Español",
-	"de": "Deutsch",
+	"zh": "简体中文",
+	"hi": "हिन्दी",
+	"ar": "العربية",
 	"fr": "Français"
 }
 
 func _ready() -> void:
+	ui_font.base_font = ThemeDB.fallback_font
+	ui_font.fallbacks = [
+		preload("res://assets/fonts/NotoSansHebrew.ttf"),
+		preload("res://assets/fonts/NotoSansArabic.ttf"),
+		preload("res://assets/fonts/NotoSansDevanagari.ttf"),
+		preload("res://assets/fonts/NotoSansSC.ttf")
+	]
 	_load_json()
 	var saved_lang := str(SaveManager.get_setting("language", "ru"))
 	if saved_lang in available_languages:
@@ -48,6 +58,9 @@ func set_language(lang_code: String) -> void:
 
 func get_language_display_name(lang_code: String) -> String:
 	return LANGUAGE_LABELS.get(lang_code, lang_code.to_upper())
+
+func is_rtl() -> bool:
+	return current_language in ["he", "ar"]
 
 func t(key: String, params: Dictionary = {}) -> String:
 	var text := key

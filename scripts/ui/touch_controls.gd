@@ -122,8 +122,13 @@ func _input(event: InputEvent) -> void:
 		_cancel_touch()
 	get_viewport().set_input_as_handled()
 
-func _caption(center: Vector2, label: String, pixels: int) -> void:
-	draw_string(ThemeDB.fallback_font, center + Vector2(-250, pixels * 0.34), label, HORIZONTAL_ALIGNMENT_CENTER, 500, pixels, Color.WHITE)
+func _caption(center: Vector2, label: String, pixels: int, width: int) -> void:
+	var font := LocalizationManager.ui_font
+	var line := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels)
+	if line.x > width:
+		pixels = floori(pixels * width / line.x)
+	var baseline := (font.get_ascent(pixels) - font.get_descent(pixels)) * 0.5
+	draw_string(font, center + Vector2(-width * 0.5, baseline), label, HORIZONTAL_ALIGNMENT_CENTER, width, pixels, Color.WHITE)
 
 func _draw_swipe_hint() -> void:
 	# Visual cue only. The same drag gesture works anywhere on the field.
@@ -144,7 +149,7 @@ func _draw_swipe_hint() -> void:
 		Vector2(25, 5), Vector2(20, 14), Vector2(-13, 14)
 	])
 	draw_polyline(hand, Color.WHITE, 3, true)
-	_caption(Vector2(0, 43), LocalizationManager.t("touch_swipe"), 22)
+	_caption(Vector2(0, 43), LocalizationManager.t("touch_swipe"), 22, 206)
 	draw_set_transform(Vector2.ZERO, 0)
 
 func _draw() -> void:
@@ -166,7 +171,7 @@ func _draw() -> void:
 	draw_polyline(PackedVector2Array([o + Vector2(-2,-35), o + Vector2(-10 - ratio * 22,0), o + Vector2(-2,35)]), Color.WHITE, 2, true)
 	draw_line(o - Vector2(33,0), o + Vector2(39,0), GOLD, 3, true)
 	draw_colored_polygon(PackedVector2Array([o + Vector2(42,0), o + Vector2(28,-7), o + Vector2(28,7)]), GOLD)
-	_caption(b + Vector2(0,43), "%d%%" % roundi(ratio * 100) if drawing else LocalizationManager.t("touch_draw"), 20)
+	_caption(b + Vector2(0,43), "%d%%" % roundi(ratio * 100) if drawing else LocalizationManager.t("touch_draw"), 20, 102)
 	if drawing:
 		var col := Color.WHITE if ratio < 0.3 else (GOLD if ratio < 0.8 else Color("#75f59a"))
 		if camera.fatigued:
@@ -182,7 +187,7 @@ func _draw() -> void:
 		draw_arc(c, 55, 0, TAU, 60, GOLD, 2, true)
 		for sign_x in [-1,1]:
 			draw_line(c + Vector2(-14 * sign_x,-24), c + Vector2(14 * sign_x,4), Color.WHITE, 4, true)
-		_caption(c + Vector2(0,25), LocalizationManager.t("touch_cancel"), 18)
+		_caption(c + Vector2(0,25), LocalizationManager.t("touch_cancel"), 18, 78)
 		draw_set_transform(Vector2.ZERO, 0)
 	if tutorial:
 		var key := "touch_hold" if aimed else "touch_aim"
@@ -194,4 +199,4 @@ func _draw() -> void:
 			return
 		var hint := Vector2(size.x / 2, size.y - 80)
 		draw_line(hint - Vector2(222,0), hint + Vector2(222,0), INK, 54)
-		_caption(hint, LocalizationManager.t(key), 23)
+		_caption(hint, LocalizationManager.t(key), 23, 422)

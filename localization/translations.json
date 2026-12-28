@@ -1,292 +1,724 @@
 {
   "languages": [
     "en",
-    "ru"
+    "ru",
+    "he",
+    "zh",
+    "hi",
+    "es",
+    "ar",
+    "fr"
   ],
   "strings": {
     "app_title": {
       "en": "Medieval Archery Range 3D",
-      "ru": "Средневековый тир из лука 3D"
+      "ru": "Средневековый тир из лука 3D",
+      "he": "מטווח קשתות בתלת־ממד",
+      "zh": "中世纪射箭场 3D",
+      "hi": "मध्यकालीन तीरंदाज़ी 3D",
+      "es": "Tiro con arco medieval 3D",
+      "ar": "ميدان الرماية في العصور الوسطى 3D",
+      "fr": "Tir à l’arc médiéval 3D"
     },
     "edition_free": {
       "en": "FREE EDITION",
-      "ru": "БЕСПЛАТНАЯ ВЕРСИЯ"
+      "ru": "БЕСПЛАТНАЯ ВЕРСИЯ",
+      "he": "גרסה חינמית",
+      "zh": "免费版",
+      "hi": "मुफ़्त संस्करण",
+      "es": "EDICIÓN GRATUITA",
+      "ar": "النسخة المجانية",
+      "fr": "ÉDITION GRATUITE"
     },
     "edition_paid": {
       "en": "PRO EDITION (UNLIMITED)",
-      "ru": "ПОЛНАЯ ВЕРСИЯ (БЕЗ ЛИМИТОВ)"
+      "ru": "ПОЛНАЯ ВЕРСИЯ (БЕЗ ЛИМИТОВ)",
+      "he": "גרסת פרו ללא הגבלה",
+      "zh": "专业版（不限次数）",
+      "hi": "प्रो संस्करण (असीमित)",
+      "es": "EDICIÓN PRO (SIN LÍMITES)",
+      "ar": "النسخة الاحترافية بلا حدود",
+      "fr": "ÉDITION PRO ILLIMITÉE"
     },
     "btn_play": {
       "en": "Play",
-      "ru": "Играть"
+      "ru": "Играть",
+      "he": "משחק",
+      "zh": "开始游戏",
+      "hi": "खेलें",
+      "es": "Jugar",
+      "ar": "العب",
+      "fr": "Jouer"
     },
     "btn_levels": {
       "en": "Select Level",
-      "ru": "Выбрать уровень"
+      "ru": "Выбрать уровень",
+      "he": "בחירת שלב",
+      "zh": "选择关卡",
+      "hi": "स्तर चुनें",
+      "es": "Elegir nivel",
+      "ar": "اختيار المرحلة",
+      "fr": "Choisir un niveau"
     },
     "level_star_rating": {
       "en": "Stars: {stars}/3",
-      "ru": "Звёзды: {stars}/3"
+      "ru": "Звёзды: {stars}/3",
+      "he": "כוכבים: {stars}/3",
+      "zh": "星级：{stars}/3",
+      "hi": "सितारे: {stars}/3",
+      "es": "Estrellas: {stars}/3",
+      "ar": "النجوم: {stars}/3",
+      "fr": "Étoiles : {stars}/3"
     },
     "btn_help": {
       "en": "Help & Rules",
-      "ru": "Справка и правила"
+      "ru": "Справка и правила",
+      "he": "עזרה וכללים",
+      "zh": "帮助与规则",
+      "hi": "मदद और नियम",
+      "es": "Ayuda y reglas",
+      "ar": "المساعدة والقواعد",
+      "fr": "Aide et règles"
     },
     "btn_settings": {
       "en": "Settings",
-      "ru": "Настройки"
+      "ru": "Настройки",
+      "he": "הגדרות",
+      "zh": "设置",
+      "hi": "सेटिंग्स",
+      "es": "Ajustes",
+      "ar": "الإعدادات",
+      "fr": "Paramètres"
     },
     "btn_back": {
       "en": "Back",
-      "ru": "Назад"
+      "ru": "Назад",
+      "he": "חזרה",
+      "zh": "返回",
+      "hi": "वापस",
+      "es": "Volver",
+      "ar": "رجوع",
+      "fr": "Retour"
     },
     "btn_resume": {
       "en": "Resume",
-      "ru": "Продолжить"
+      "ru": "Продолжить",
+      "he": "המשך",
+      "zh": "继续",
+      "hi": "जारी रखें",
+      "es": "Continuar",
+      "ar": "متابعة",
+      "fr": "Reprendre"
     },
     "btn_retry": {
       "en": "Retry",
-      "ru": "Повторить"
+      "ru": "Повторить",
+      "he": "ניסיון נוסף",
+      "zh": "重试",
+      "hi": "फिर खेलें",
+      "es": "Reintentar",
+      "ar": "إعادة المحاولة",
+      "fr": "Réessayer"
     },
     "btn_next_level": {
       "en": "Next Level",
-      "ru": "Следующий уровень"
+      "ru": "Следующий уровень",
+      "he": "השלב הבא",
+      "zh": "下一关",
+      "hi": "अगला स्तर",
+      "es": "Siguiente nivel",
+      "ar": "المرحلة التالية",
+      "fr": "Niveau suivant"
     },
     "btn_main_menu": {
       "en": "Main Menu",
-      "ru": "Главное меню"
+      "ru": "Главное меню",
+      "he": "תפריט ראשי",
+      "zh": "主菜单",
+      "hi": "मुख्य मेन्यू",
+      "es": "Menú principal",
+      "ar": "القائمة الرئيسية",
+      "fr": "Menu principal"
     },
     "btn_cancel_shot": {
       "en": "Cancel Shot",
-      "ru": "Сбросить натяжение"
+      "ru": "Сбросить натяжение",
+      "he": "ביטול הירי",
+      "zh": "取消射击",
+      "hi": "निशाना रद्द करें",
+      "es": "Cancelar tiro",
+      "ar": "إلغاء الرمية",
+      "fr": "Annuler le tir"
     },
     "hud_level_score": {
       "en": "LVL {level} | {score} / {target}",
-      "ru": "УР. {level} | {score} / {target}"
+      "ru": "УР. {level} | {score} / {target}",
+      "he": "שלב {level} | \u2066{score} / {target}\u2069",
+      "zh": "第 {level} 关 | {score} / {target}",
+      "hi": "स्तर {level} | {score} / {target}",
+      "es": "Niv. {level} | {score} / {target}",
+      "ar": "مرحلة {level} | \u2066{score} / {target}\u2069",
+      "fr": "Niv. {level} | {score} / {target}"
     },
     "hud_wind": {
       "en": "Wind: {speed} m/s",
-      "ru": "Ветер: {speed} м/с"
+      "ru": "Ветер: {speed} м/с",
+      "he": "רוח: {speed} מ׳/ש׳",
+      "zh": "风速：{speed} 米/秒",
+      "hi": "हवा: {speed} मी/से",
+      "es": "Viento: {speed} m/s",
+      "ar": "الرياح: {speed} م/ث",
+      "fr": "Vent : {speed} m/s"
     },
     "hud_arrows": {
       "en": "Arrows: {left} / {total}",
-      "ru": "Стрелы: {left} / {total}"
+      "ru": "Стрелы: {left} / {total}",
+      "he": "חצים: \u2066{left} / {total}\u2069",
+      "zh": "箭矢：{left} / {total}",
+      "hi": "तीर: {left} / {total}",
+      "es": "Flechas: {left} / {total}",
+      "ar": "السهام: \u2066{left} / {total}\u2069",
+      "fr": "Flèches : {left} / {total}"
     },
     "hud_timer": {
       "en": "Time: {sec}s",
-      "ru": "Время: {sec} с"
+      "ru": "Время: {sec} с",
+      "he": "זמן: {sec} שנ׳",
+      "zh": "时间：{sec} 秒",
+      "hi": "समय: {sec} से॰",
+      "es": "Tiempo: {sec} s",
+      "ar": "الوقت: {sec} ث",
+      "fr": "Temps : {sec} s"
     },
     "hud_combo": {
       "en": "Combo x{mult}",
-      "ru": "Серия x{mult}"
+      "ru": "Серия x{mult}",
+      "he": "רצף \u2066×{mult}\u2069",
+      "zh": "连击 ×{mult}",
+      "hi": "कॉम्बो ×{mult}",
+      "es": "Combo ×{mult}",
+      "ar": "تتابع \u2066×{mult}\u2069",
+      "fr": "Série ×{mult}"
     },
     "hud_barrel": {
       "en": "Bonus Barrel: {count} (+75)",
-      "ru": "Бонус-бочка: {count} (+75)"
+      "ru": "Бонус-бочка: {count} (+75)",
+      "he": "חבית: \u2066{count} (+75)\u2069",
+      "zh": "奖励桶：{count} (+75)",
+      "hi": "पीपे: {count} (+75)",
+      "es": "Barril: {count} (+75)",
+      "ar": "برميل: \u2066{count} (+75)\u2069",
+      "fr": "Tonneau : {count} (+75)"
     },
     "attempts_badge": {
       "en": "Daily Attempts: {left} / {base}",
-      "ru": "Попытки на сегодня: {left} / {base}"
+      "ru": "Попытки на сегодня: {left} / {base}",
+      "he": "ניסיונות היום: \u2066{left} / {base}\u2069",
+      "zh": "今日次数：{left} / {base}",
+      "hi": "आज के प्रयास: {left} / {base}",
+      "es": "Intentos de hoy: {left} / {base}",
+      "ar": "محاولات اليوم: \u2066{left} / {base}\u2069",
+      "fr": "Essais du jour : {left} / {base}"
     },
     "attempts_unlimited": {
       "en": "Unlimited Attempts (Pro)",
-      "ru": "Безлимитные попытки (Pro)"
+      "ru": "Безлимитные попытки (Pro)",
+      "he": "ניסיונות ללא הגבלה (פרו)",
+      "zh": "不限次数（专业版）",
+      "hi": "असीमित प्रयास (प्रो)",
+      "es": "Intentos ilimitados (Pro)",
+      "ar": "محاولات بلا حدود (احترافية)",
+      "fr": "Essais illimités (Pro)"
     },
     "attempts_exhausted_title": {
       "en": "No Attempts Left Today",
-      "ru": "Попытки на сегодня закончились"
+      "ru": "Попытки на сегодня закончились",
+      "he": "אזלו הניסיונות להיום",
+      "zh": "今日次数已用完",
+      "hi": "आज के प्रयास समाप्त",
+      "es": "No quedan intentos hoy",
+      "ar": "نفدت محاولات اليوم",
+      "fr": "Plus d’essais pour aujourd’hui"
     },
     "attempts_exhausted_body": {
       "en": "Your 10 daily attempts refresh at 06:00 local time. Upgrade to the Pro edition for unlimited play.",
-      "ru": "Ваши 10 ежедневных попыток обновятся в 06:00 по местному времени. Полная версия снимает ограничения навсегда."
+      "ru": "Ваши 10 ежедневных попыток обновятся в 06:00 по местному времени. Полная версия снимает ограничения навсегда.",
+      "he": "בכל יום בשעה 06:00 לפי השעון המקומי מקבלים 10 ניסיונות חדשים. בגרסת פרו אפשר לשחק ללא הגבלה.",
+      "zh": "每天当地时间早上 06:00 恢复 10 次机会。升级到专业版即可无限畅玩。",
+      "hi": "रोज़ सुबह स्थानीय समय के अनुसार 06:00 बजे 10 नए प्रयास मिलते हैं। असीमित खेल के लिए प्रो संस्करण चुनें।",
+      "es": "Recuperas tus 10 intentos diarios a las 06:00, hora local. Con la edición Pro puedes jugar sin límites.",
+      "ar": "تتجدد محاولاتك العشر يوميًا في الساعة 06:00 بالتوقيت المحلي. تتيح لك النسخة الاحترافية اللعب بلا حدود.",
+      "fr": "Vos 10 essais sont renouvelés chaque jour à 06:00, heure locale. L’édition Pro permet de jouer sans limite."
     },
     "biome_village": {
       "en": "Village Courtyard",
-      "ru": "Учебный двор деревни"
+      "ru": "Учебный двор деревни",
+      "he": "חצר הכפר",
+      "zh": "村庄庭院",
+      "hi": "गाँव का आँगन",
+      "es": "Patio de la aldea",
+      "ar": "ساحة القرية",
+      "fr": "Cour du village"
     },
     "biome_tournament": {
       "en": "Royal Tournament",
-      "ru": "Королевский турнир"
+      "ru": "Королевский турнир",
+      "he": "טורניר מלכותי",
+      "zh": "皇家锦标赛",
+      "hi": "शाही प्रतियोगिता",
+      "es": "Torneo real",
+      "ar": "البطولة الملكية",
+      "fr": "Tournoi royal"
     },
     "biome_forest": {
       "en": "Dusk Forest",
-      "ru": "Лесной рубеж"
+      "ru": "Лесной рубеж",
+      "he": "יער בין הערביים",
+      "zh": "暮色森林",
+      "hi": "साँझ का जंगल",
+      "es": "Bosque al anochecer",
+      "ar": "غابة الغسق",
+      "fr": "Forêt au crépuscule"
     },
     "biome_fortress": {
       "en": "Night Fortress",
-      "ru": "Ночная крепость"
+      "ru": "Ночная крепость",
+      "he": "מבצר לילי",
+      "zh": "夜间要塞",
+      "hi": "रात का किला",
+      "es": "Fortaleza nocturna",
+      "ar": "القلعة الليلية",
+      "fr": "Forteresse de nuit"
     },
     "result_win": {
       "en": "LEVEL COMPLETE!",
-      "ru": "УРОВЕНЬ ПРОЙДЕН!"
+      "ru": "УРОВЕНЬ ПРОЙДЕН!",
+      "he": "השלב הושלם!",
+      "zh": "闯关成功！",
+      "hi": "स्तर पूरा हुआ!",
+      "es": "¡NIVEL SUPERADO!",
+      "ar": "اجتزت المرحلة!",
+      "fr": "NIVEAU RÉUSSI !"
     },
     "result_fail": {
       "en": "LEVEL FAILED",
-      "ru": "УРОВЕНЬ НЕ ПРОЙДЕН"
+      "ru": "УРОВЕНЬ НЕ ПРОЙДЕН",
+      "he": "השלב לא הושלם",
+      "zh": "闯关失败",
+      "hi": "स्तर अधूरा रहा",
+      "es": "NIVEL NO SUPERADO",
+      "ar": "لم تجتز المرحلة",
+      "fr": "NIVEAU ÉCHOUÉ"
     },
     "result_score": {
       "en": "Score: {score} (Target: {target})",
-      "ru": "Очки: {score} (Нужно: {target})"
+      "ru": "Очки: {score} (Нужно: {target})",
+      "he": "ניקוד: {score} (יעד: {target})",
+      "zh": "得分：{score}（目标：{target}）",
+      "hi": "अंक: {score} (लक्ष्य: {target})",
+      "es": "Puntos: {score} (Objetivo: {target})",
+      "ar": "النقاط: {score} (المطلوب: {target})",
+      "fr": "Score : {score} (Objectif : {target})"
     },
     "result_stars": {
       "en": "Stars earned: {stars} / 3",
-      "ru": "Звёзды: {stars} / 3"
+      "ru": "Звёзды: {stars} / 3",
+      "he": "כוכבים: \u2066{stars} / 3\u2069",
+      "zh": "获得星星：{stars} / 3",
+      "hi": "मिले सितारे: {stars} / 3",
+      "es": "Estrellas: {stars} / 3",
+      "ar": "النجوم: \u2066{stars} / 3\u2069",
+      "fr": "Étoiles : {stars} / 3"
     },
     "bonus_perfect": {
       "en": "+1 Bonus Attempt: Perfect Shot!",
-      "ru": "+1 бонусная попытка: Идеальный выстрел!"
+      "ru": "+1 бонусная попытка: Идеальный выстрел!",
+      "he": "קליעה מושלמת! ניסיון נוסף",
+      "zh": "精准射击！次数 +1",
+      "hi": "सटीक निशाना! 1 अतिरिक्त प्रयास",
+      "es": "¡Tiro perfecto! 1 intento extra",
+      "ar": "رمية مثالية! محاولة إضافية",
+      "fr": "Tir parfait ! 1 essai en plus"
     },
     "bonus_economy": {
       "en": "+1 Bonus Attempt: Sniper Economy!",
-      "ru": "+1 бонусная попытка: Снайперская экономия!"
+      "ru": "+1 бонусная попытка: Снайперская экономия!",
+      "he": "חיסכון בחצים! ניסיון נוסף",
+      "zh": "节省箭矢！次数 +1",
+      "hi": "तीर बचाए! 1 अतिरिक्त प्रयास",
+      "es": "¡Ahorraste flechas! 1 intento extra",
+      "ar": "توفير السهام! محاولة إضافية",
+      "fr": "Flèches économisées ! 1 essai en plus"
     },
     "bonus_boss": {
       "en": "+2 Bonus Attempts: Biome Conquered!",
-      "ru": "+2 бонусные попытки: Биом покорён!"
+      "ru": "+2 бонусные попытки: Биом покорён!",
+      "he": "האזור נכבש! שני ניסיונות נוספים",
+      "zh": "征服区域！次数 +2",
+      "hi": "क्षेत्र जीता! 2 अतिरिक्त प्रयास",
+      "es": "¡Región conquistada! 2 intentos extra",
+      "ar": "تخطيت المنطقة! محاولتان إضافيتان",
+      "fr": "Région conquise ! 2 essais en plus"
     },
     "hit_bullseye": {
       "en": "BULLSEYE! +{pts}",
-      "ru": "ЯБЛОЧКО! +{pts}"
+      "ru": "ЯБЛОЧКО! +{pts}",
+      "he": "בול במרכז! \u2066+{pts}\u2069",
+      "zh": "正中靶心！+{pts}",
+      "hi": "बिल्कुल बीच में! +{pts}",
+      "es": "¡DIANA! +{pts}",
+      "ar": "في الصميم! \u2066+{pts}\u2069",
+      "fr": "EN PLEIN CENTRE ! +{pts}"
     },
     "hit_ring": {
       "en": "HIT +{pts}",
-      "ru": "ПОПАДАНИЕ +{pts}"
+      "ru": "ПОПАДАНИЕ +{pts}",
+      "he": "פגיעה! \u2066+{pts}\u2069",
+      "zh": "命中！+{pts}",
+      "hi": "सही निशाना! +{pts}",
+      "es": "¡ACIERTO! +{pts}",
+      "ar": "إصابة! \u2066+{pts}\u2069",
+      "fr": "TOUCHÉ ! +{pts}"
     },
     "hit_barrel": {
       "en": "BONUS BARREL! +{pts}",
-      "ru": "БОНУСНАЯ БОЧКА! +{pts}"
+      "ru": "БОНУСНАЯ БОЧКА! +{pts}",
+      "he": "חבית בונוס! \u2066+{pts}\u2069",
+      "zh": "击中奖励桶！+{pts}",
+      "hi": "बोनस पीपा! +{pts}",
+      "es": "¡BARRIL! +{pts}",
+      "ar": "برميل المكافأة! \u2066+{pts}\u2069",
+      "fr": "TONNEAU ! +{pts}"
     },
     "hit_penalty": {
       "en": "SHIELD PENALTY! {pts}",
-      "ru": "ШТРАФ ЗА ЩИТ! {pts}"
+      "ru": "ШТРАФ ЗА ЩИТ! {pts}",
+      "he": "קנס על פגיעה במגן! \u2066{pts}\u2069",
+      "zh": "击中盾牌！{pts}",
+      "hi": "ढाल पर वार! {pts}",
+      "es": "¡ESCUDO! {pts}",
+      "ar": "عقوبة الدرع! \u2066{pts}\u2069",
+      "fr": "BOUCLIER ! {pts}"
     },
     "settings_title": {
       "en": "Settings",
-      "ru": "Настройки"
+      "ru": "Настройки",
+      "he": "הגדרות",
+      "zh": "设置",
+      "hi": "सेटिंग्स",
+      "es": "Ajustes",
+      "ar": "الإعدادات",
+      "fr": "Paramètres"
     },
     "settings_language": {
       "en": "Interface Language",
-      "ru": "Язык интерфейса"
+      "ru": "Язык интерфейса",
+      "he": "שפת הממשק",
+      "zh": "界面语言",
+      "hi": "इंटरफ़ेस की भाषा",
+      "es": "Idioma",
+      "ar": "لغة الواجهة",
+      "fr": "Langue de l’interface"
     },
     "settings_sound": {
       "en": "Sound Effects (SFX)",
-      "ru": "Звуковые эффекты"
+      "ru": "Звуковые эффекты",
+      "he": "אפקטים קוליים",
+      "zh": "音效",
+      "hi": "ध्वनि प्रभाव",
+      "es": "Efectos de sonido",
+      "ar": "المؤثرات الصوتية",
+      "fr": "Effets sonores"
     },
     "settings_music": {
       "en": "Ambient Audio",
-      "ru": "Фоновый звук"
+      "ru": "Фоновый звук",
+      "he": "צלילי רקע",
+      "zh": "环境音",
+      "hi": "आसपास की आवाज़ें",
+      "es": "Sonido ambiental",
+      "ar": "أصوات المحيط",
+      "fr": "Sons d’ambiance"
     },
     "settings_haptics": {
       "en": "Vibration (Haptics)",
-      "ru": "Вибрация (Haptics)"
+      "ru": "Вибрация (Haptics)",
+      "he": "רטט",
+      "zh": "振动",
+      "hi": "कंपन",
+      "es": "Vibración",
+      "ar": "الاهتزاز",
+      "fr": "Vibrations"
     },
     "settings_gyro": {
       "en": "Gyroscope Micro-Aim",
-      "ru": "Микро-доводка гироскопом"
+      "ru": "Микро-доводка гироскопом",
+      "he": "כיוון עדין בעזרת הג׳יירוסקופ",
+      "zh": "陀螺仪微调",
+      "hi": "जाइरोस्कोप से सटीक निशाना",
+      "es": "Ajuste fino con giroscopio",
+      "ar": "ضبط التصويب بالجيروسكوب",
+      "fr": "Visée fine au gyroscope"
     },
     "settings_sensitivity": {
       "en": "Aim Sensitivity",
-      "ru": "Чувствительность прицела"
+      "ru": "Чувствительность прицела",
+      "he": "רגישות הכוונת",
+      "zh": "瞄准灵敏度",
+      "hi": "निशाने की संवेदनशीलता",
+      "es": "Sensibilidad de la mira",
+      "ar": "حساسية التصويب",
+      "fr": "Sensibilité de la visée"
     },
     "settings_fps": {
       "en": "Show FPS",
-      "ru": "Показывать FPS"
+      "ru": "Показывать FPS",
+      "he": "הצגת FPS",
+      "zh": "显示帧率",
+      "hi": "FPS दिखाएँ",
+      "es": "Mostrar FPS",
+      "ar": "إظهار معدل الإطارات",
+      "fr": "Afficher les FPS"
     },
     "settings_quality": {
       "en": "Graphics Quality",
-      "ru": "Качество графики"
+      "ru": "Качество графики",
+      "he": "איכות גרפיקה",
+      "zh": "画质",
+      "hi": "ग्राफ़िक्स की गुणवत्ता",
+      "es": "Calidad gráfica",
+      "ar": "جودة الرسومات",
+      "fr": "Qualité graphique"
     },
     "quality_low": {
       "en": "Low",
-      "ru": "Низкое"
+      "ru": "Низкое",
+      "he": "נמוכה",
+      "zh": "低",
+      "hi": "कम",
+      "es": "Baja",
+      "ar": "منخفضة",
+      "fr": "Basse"
     },
     "quality_medium": {
       "en": "Medium",
-      "ru": "Среднее"
+      "ru": "Среднее",
+      "he": "בינונית",
+      "zh": "中",
+      "hi": "मध्यम",
+      "es": "Media",
+      "ar": "متوسطة",
+      "fr": "Moyenne"
     },
     "quality_high": {
       "en": "High",
-      "ru": "Высокое"
+      "ru": "Высокое",
+      "he": "גבוהה",
+      "zh": "高",
+      "hi": "उच्च",
+      "es": "Alta",
+      "ar": "عالية",
+      "fr": "Haute"
     },
     "help_title": {
       "en": "How to Play",
-      "ru": "Как играть"
+      "ru": "Как играть",
+      "he": "איך משחקים",
+      "zh": "玩法说明",
+      "hi": "कैसे खेलें",
+      "es": "Cómo jugar",
+      "ar": "طريقة اللعب",
+      "fr": "Comment jouer"
     },
     "help_controls_title": {
       "en": "1. Controls & Shooting",
-      "ru": "1. Управление и стрельба"
+      "ru": "1. Управление и стрельба",
+      "he": "1. כיוון וירי",
+      "zh": "1. 操作与射击",
+      "hi": "1. नियंत्रण और तीर चलाना",
+      "es": "1. Controles y disparo",
+      "ar": "1. التحكم والرمي",
+      "fr": "1. Commandes et tir"
     },
     "help_android": {
       "en": "Drag anywhere on the field to aim. Stop moving your finger to hold your aim. Hold the bow with your other thumb to zoom in and aim more precisely. Release to shoot. To cancel without using an arrow, keep holding the bow and tap the red cross on the opposite side with your other thumb. You can also swipe up from the bow. Sway starts after 3.5 seconds. Left-handed mode swaps the controls.",
-      "ru": "Для прицеливания ведите пальцем по игровому полю. Остановите палец, чтобы прекратить поворот. Зажмите лук другим пальцем для приближения и точной наводки. Отпустите лук для выстрела. Чтобы сохранить стрелу, удерживайте лук и другим пальцем нажмите красный крестик на противоположной стороне экрана. Также можно провести вверх от кнопки лука. Через 3,5 секунды руки начнут дрожать. В режиме для левшей кнопки и подсказка расположены зеркально."
+      "ru": "Для прицеливания ведите пальцем по игровому полю. Остановите палец, чтобы прекратить поворот. Зажмите лук другим пальцем для приближения и точной наводки. Отпустите лук для выстрела. Чтобы сохранить стрелу, удерживайте лук и другим пальцем нажмите красный крестик на противоположной стороне экрана. Также можно провести вверх от кнопки лука. Через 3,5 секунды руки начнут дрожать. В режиме для левшей кнопки и подсказка расположены зеркально.",
+      "he": "כדי לכוון, גוררים אצבע על המסך. כשהאצבע נעצרת גם הכוונת נעצרת. לחיצה ממושכת באגודל השני על הקשת מקרבת את המטרה. משחררים כדי לירות. לביטול בלי לבזבז חץ, ממשיכים ללחוץ על הקשת ונוגעים בצלב האדום בצד השני, או מחליקים מהקשת כלפי מעלה. אחרי 3.5 שניות מתחילות רעידות. במצב לשמאליים הכפתורים מחליפים צד.",
+      "zh": "在场地上滑动手指瞄准，手指停下时视角也会停止转动。用另一只手的拇指按住弓键放大目标，松开即可射击。若要取消且不消耗箭矢，请按住弓键并用另一只手点击对面的红叉，或从弓键向上滑动。拉弓 3.5 秒后会开始晃动。左手模式会交换两侧的操作位置。",
+      "hi": "निशाना लगाने के लिए मैदान पर उँगली घुमाएँ। उँगली रोकने पर निशाना भी रुकता है। लक्ष्य को पास से देखने के लिए दूसरे अँगूठे से धनुष का बटन दबाए रखें। तीर चलाने के लिए छोड़ें। तीर बचाने के लिए धनुष दबाए रखकर दूसरी ओर के लाल क्रॉस को छुएँ या धनुष से ऊपर की ओर स्वाइप करें। 3.5 सेकंड बाद हाथ काँपने लगते हैं। बाएँ हाथ के मोड में बटन अपनी जगह बदल लेते हैं।",
+      "es": "Desliza el dedo por el campo para apuntar. La mira se detiene al parar el dedo. Mantén pulsado el arco con el otro pulgar para acercar la vista. Suelta para disparar. Para cancelar sin gastar una flecha, mantén pulsado el arco y toca la cruz roja del lado opuesto con el otro dedo, o desliza hacia arriba desde el arco. El pulso tiembla a los 3,5 segundos. El modo para zurdos invierte los controles.",
+      "ar": "اسحب إصبعك على الميدان للتصويب. تتوقف حركة المنظار عندما يتوقف إصبعك. اضغط مطولًا بإبهامك الآخر على زر القوس للتقريب، ثم ارفعه للرمي. للإلغاء دون خسارة سهم، استمر بالضغط والمس علامة الإلغاء الحمراء في الجهة المقابلة بإصبع آخر، أو اسحب زر القوس لأعلى. يبدأ الاهتزاز بعد 3.5 ثوانٍ. يعكس وضع اليد اليسرى مواضع الأزرار.",
+      "fr": "Faites glisser le doigt sur le terrain pour viser. Le viseur s’arrête avec le doigt. Maintenez le bouton de l’arc avec l’autre pouce pour zoomer. Relâchez pour tirer. Pour annuler sans perdre de flèche, gardez le bouton enfoncé et touchez la croix rouge du côté opposé avec l’autre doigt, ou glissez vers le haut depuis l’arc. Les tremblements commencent après 3,5 secondes. Le mode gaucher inverse les commandes."
     },
     "help_controls_body": {
       "en": "Desktop: Move the mouse freely to aim. Hold Left Mouse Button (LMB) to draw and release to fire. Press Right Mouse Button (RMB), Space, or R while holding to relax the bow without spending an arrow.\nOn mobile, drag on the field to aim. Hold the bow with another finger and release to fire. Slide onto the cross to cancel. Sway starts after 3.5 s.",
-      "ru": "ПК / браузер: свободно двигайте мышью для наведения. Зажмите ЛКМ для натяжения и отпустите для выстрела. Чтобы снять тетиву без траты стрелы — нажмите ПКМ, Пробел или R, не отпуская ЛКМ.\nНа телефоне ведите пальцем по полю, чтобы прицелиться. Другим пальцем удерживайте кнопку лука и отпустите для выстрела. Для отмены сдвиньте палец на крестик. Через 3,5 с руки начнут дрожать."
+      "ru": "ПК / браузер: свободно двигайте мышью для наведения. Зажмите ЛКМ для натяжения и отпустите для выстрела. Чтобы снять тетиву без траты стрелы — нажмите ПКМ, Пробел или R, не отпуская ЛКМ.\nНа телефоне ведите пальцем по полю, чтобы прицелиться. Другим пальцем удерживайте кнопку лука и отпустите для выстрела. Для отмены сдвиньте палец на крестик. Через 3,5 с руки начнут дрожать.",
+      "he": "במחשב מכוונים בעזרת העכבר. מחזיקים את הכפתור השמאלי כדי למתוח ומשחררים כדי לירות. לביטול בלי לבזבז חץ, לוחצים על הכפתור הימני, על מקש הרווח או על R תוך כדי המתיחה.\nבמסך מגע גוררים אצבע כדי לכוון, מחזיקים את הקשת באצבע אחרת ומשחררים לירי. לביטול מחליקים אל הצלב. הרעידות מתחילות אחרי 3.5 שניות.",
+      "zh": "电脑上移动鼠标瞄准，按住左键拉弓，松开射击。按住左键时点击右键、按空格键或 R 键即可取消，不消耗箭矢。\n触屏上滑动瞄准，用另一根手指按住弓键，松开射击。滑至叉号可取消。拉弓 3.5 秒后开始晃动。",
+      "hi": "कंप्यूटर पर माउस घुमाकर निशाना लगाएँ। धनुष खींचने के लिए बायाँ बटन दबाए रखें और तीर चलाने के लिए छोड़ें। तीर खर्च किए बिना रद्द करने के लिए बायाँ बटन दबाए हुए दायाँ बटन, स्पेस या R दबाएँ।\nटचस्क्रीन पर उँगली घुमाकर निशाना लगाएँ। दूसरी उँगली से धनुष दबाए रखें और तीर चलाने के लिए छोड़ें। रद्द करने के लिए क्रॉस तक खिसकाएँ। 3.5 सेकंड बाद हाथ काँपते हैं।",
+      "es": "En el ordenador, mueve el ratón para apuntar. Mantén pulsado el botón izquierdo para tensar y suéltalo para disparar. Sin soltarlo, pulsa el botón derecho, la barra espaciadora o R para cancelar sin gastar una flecha.\nEn pantalla táctil, desliza para apuntar. Mantén pulsado el arco con otro dedo y suelta para disparar. Desliza hasta la cruz para cancelar. El pulso tiembla a los 3,5 segundos.",
+      "ar": "على الحاسوب، حرّك الفأرة للتصويب. اضغط مطولًا على الزر الأيسر لشد القوس وأفلته للرمي. أثناء الشد، اضغط على الزر الأيمن أو مفتاح المسافة أو R للإلغاء دون خسارة سهم.\nعلى شاشة اللمس، اسحب للتصويب واضغط على القوس بإصبع آخر ثم ارفعه للرمي. اسحب إلى علامة الإلغاء للتراجع. يبدأ الاهتزاز بعد 3.5 ثوانٍ.",
+      "fr": "Sur ordinateur, déplacez la souris pour viser. Maintenez le bouton gauche pour bander l’arc et relâchez pour tirer. Sans le relâcher, appuyez sur le bouton droit, la barre d’espace ou R pour annuler sans perdre de flèche.\nSur écran tactile, glissez pour viser. Maintenez le bouton de l’arc avec un autre doigt et relâchez pour tirer. Glissez vers la croix pour annuler. Les tremblements commencent après 3,5 secondes."
     },
     "help_ballistics_title": {
       "en": "2. Gravity & Wind",
-      "ru": "2. Гравитация и ветер"
+      "ru": "2. Гравитация и ветер",
+      "he": "2. כוח הכבידה והרוח",
+      "zh": "2. 重力与风向",
+      "hi": "2. गुरुत्वाकर्षण और हवा",
+      "es": "2. Gravedad y viento",
+      "ar": "2. الجاذبية والرياح",
+      "fr": "2. Gravité et vent"
     },
     "help_ballistics_body": {
       "en": "Arrows follow a realistic arc. Aim slightly above distant targets and compensate for crosswind shown on the top wind indicator and fluttering banners.",
-      "ru": "Стрелы летят по параболе. На дальних дистанциях берите упреждение выше цели и учитывайте боковой ветер по верхнему индикатору и колыханию флагов."
+      "ru": "Стрелы летят по параболе. На дальних дистанциях берите упреждение выше цели и учитывайте боковой ветер по верхнему индикатору и колыханию флагов.",
+      "he": "החץ נע בקשת. למטרות רחוקות מכוונים מעט מעל המרכז. כדאי להיעזר בדגלים ובמד הרוח למעלה כדי לפצות על רוח צד.",
+      "zh": "箭矢沿弧线飞行。射击远处的目标时请稍微瞄高。观察顶部的风向指示和旗帜，修正侧风造成的偏移。",
+      "hi": "तीर घुमावदार रास्ते पर जाता है। दूर के लक्ष्य से थोड़ा ऊपर निशाना लगाएँ। हवा के असर की भरपाई के लिए ऊपर का संकेतक और झंडे देखें।",
+      "es": "Las flechas siguen una curva. Apunta un poco por encima de los blancos lejanos. Compensa el viento lateral según las banderas y el indicador superior.",
+      "ar": "يسير السهم في قوس. صوّب أعلى قليلًا من الأهداف البعيدة وراقب مؤشر الرياح في الأعلى والأعلام لتعويض أثر الرياح الجانبية.",
+      "fr": "Les flèches suivent une courbe. Visez légèrement au-dessus des cibles éloignées. Observez les drapeaux et l’indicateur en haut de l’écran pour compenser le vent latéral."
     },
     "help_scoring_title": {
       "en": "3. Scoring & Stars",
-      "ru": "3. Очки и звёзды"
+      "ru": "3. Очки и звёзды",
+      "he": "3. ניקוד וכוכבים",
+      "zh": "3. 得分与星级",
+      "hi": "3. अंक और सितारे",
+      "es": "3. Puntos y estrellas",
+      "ar": "3. النقاط والنجوم",
+      "fr": "3. Points et étoiles"
     },
     "help_scoring_body": {
       "en": "Bullseye = 100 pts, Inner = 60, Middle = 30, Outer = 10. Targets knock down after 2 hits — or immediately in 1 shot on a Bullseye! Clearing every target on a level awards +100 bonus pts. Consecutive hits build Combo (up to x3). Avoid red penalty shields (-50 pts).",
-      "ru": "Яблочко = 100 оч., внутреннее кольцо = 60, среднее = 30, внешнее = 10. Мишень опрокидывается после 2 попаданий — либо сразу с 1 выстрела при попадании в Яблочко! Зачистка всех целей уровня даёт +100 бонусных очков. Серия попаданий даёт множитель до x3. Избегайте красных щитов (-50 оч.)."
+      "ru": "Яблочко = 100 оч., внутреннее кольцо = 60, среднее = 30, внешнее = 10. Мишень опрокидывается после 2 попаданий — либо сразу с 1 выстрела при попадании в Яблочко! Зачистка всех целей уровня даёт +100 бонусных очков. Серия попаданий даёт множитель до x3. Избегайте красных щитов (-50 оч.).",
+      "he": "פגיעה במרכז שווה 100 נקודות. שאר הטבעות שוות 60, 30 ו־10 נקודות מהפנים החוצה. שתי פגיעות או פגיעה אחת במרכז מפילות מטרה. הפלת כל המטרות מוסיפה 100 נקודות. רצף פגיעות מכפיל את הניקוד עד פי 3. פגיעה במגן אדום מורידה 50 נקודות.",
+      "zh": "靶心 100 分，其余各环由内向外分别为 60、30 和 10 分。命中两次或射中一次靶心即可击倒箭靶。击倒全部箭靶额外获得 100 分。连续命中最高可获 3 倍分数。击中红盾扣 50 分。",
+      "hi": "केंद्र के 100 अंक हैं। अंदर से बाहर की ओर छल्लों के 60, 30 और 10 अंक हैं। दो बार लगने या एक बार केंद्र पर लगने से लक्ष्य गिरता है। सभी लक्ष्य गिराने पर 100 अतिरिक्त अंक मिलते हैं। लगातार सही निशानों से अंक 3 गुना तक हो जाते हैं। लाल ढाल पर लगने से 50 अंक कटते हैं।",
+      "es": "El centro vale 100 puntos. Los anillos valen 60, 30 y 10 puntos de dentro hacia fuera. Dos impactos o uno en el centro derriban el blanco. Derribarlos todos suma 100 puntos extra. Los aciertos seguidos multiplican los puntos hasta por 3. Los escudos rojos restan 50 puntos.",
+      "ar": "المركز يساوي 100 نقطة، والحلقات من الداخل إلى الخارج تساوي 60 و30 و10 نقاط. يسقط الهدف بإصابتين أو بإصابة واحدة في المركز. إسقاط كل الأهداف يمنحك 100 نقطة إضافية. تضاعف الإصابات المتتالية النقاط حتى 3 مرات. إصابة الدرع الأحمر تخصم 50 نقطة.",
+      "fr": "Le centre vaut 100 points. Les anneaux valent 60, 30 et 10 points de l’intérieur vers l’extérieur. Deux impacts ou un tir au centre font tomber la cible. Abattez toutes les cibles pour gagner 100 points de plus. Les tirs réussis à la suite multiplient les points jusqu’à 3 fois. Les boucliers rouges coûtent 50 points."
     },
     "help_attempts_title": {
       "en": "4. Daily Attempts (Free Edition)",
-      "ru": "4. Дневные попытки (Бесплатная версия)"
+      "ru": "4. Дневные попытки (Бесплатная версия)",
+      "he": "4. ניסיונות יומיים בגרסה החינמית",
+      "zh": "4. 每日次数（免费版）",
+      "hi": "4. रोज़ के प्रयास (मुफ़्त संस्करण)",
+      "es": "4. Intentos diarios (edición gratuita)",
+      "ar": "4. المحاولات اليومية في النسخة المجانية",
+      "fr": "4. Essais quotidiens (édition gratuite)"
     },
     "help_attempts_body": {
       "en": "You start with 10 attempts every morning at 06:00. Winning a level NEVER spends an attempt — only failing does. Earn up to +3 daily bonus attempts for 3-star wins, 3 bullseyes in a row, or finishing with 2+ arrows left, plus +2 one-time attempts for beating each boss level (5, 10, 15, 20, 25, 30, 35, 40, 45, 50). The Paid edition removes all limits.",
-      "ru": "Каждое утро в 06:00 обновляются 10 попыток. Победа НЕ тратит попытку — списываются только проигрыши. Можно получить до +3 бонусных попыток в день (за 3 звезды, 3 яблочка подряд или победу с запасом 2+ стрел), а также разово +2 попытки за каждый босс-уровень (5, 10, 15, 20, 25, 30, 35, 40, 45, 50). В платной версии лимита нет."
+      "ru": "Каждое утро в 06:00 обновляются 10 попыток. Победа НЕ тратит попытку — списываются только проигрыши. Можно получить до +3 бонусных попыток в день (за 3 звезды, 3 яблочка подряд или победу с запасом 2+ стрел), а также разово +2 попытки за каждый босс-уровень (5, 10, 15, 20, 25, 30, 35, 40, 45, 50). В платной версии лимита нет.",
+      "he": "בכל בוקר בשעה 06:00 מקבלים 10 ניסיונות. רק הפסד עולה בניסיון. אפשר לקבל עד 3 ניסיונות נוספים ביום על ניצחון עם 3 כוכבים, 3 פגיעות רצופות במרכז או סיום עם לפחות 2 חצים. הניצחון הראשון על כל בוס, בכל שלב חמישי, מוסיף עוד 2 ניסיונות. בגרסת פרו אין הגבלה.",
+      "zh": "每天早上 06:00 恢复 10 次机会。只有失败才消耗次数。三星通关、连续三次射中靶心或通关时至少剩两支箭，每天最多可额外获得 3 次机会。每五关有一个首领关，首次通过每个首领关另加 2 次。专业版不限次数。",
+      "hi": "हर सुबह 06:00 बजे 10 प्रयास मिलते हैं। केवल हारने पर प्रयास खर्च होता है। 3 सितारों से जीतने, लगातार 3 बार केंद्र पर निशाना लगाने या कम से कम 2 तीर बचाने पर रोज़ 3 तक अतिरिक्त प्रयास मिल सकते हैं। हर पाँचवें स्तर के बॉस को पहली बार हराने पर 2 और प्रयास मिलते हैं। प्रो में कोई सीमा नहीं है।",
+      "es": "Recibes 10 intentos cada día a las 06:00. Solo gastas un intento al perder. Consigue hasta 3 intentos extra al día al ganar con 3 estrellas, acertar 3 veces seguidas en el centro o terminar con al menos 2 flechas. Cada cinco niveles hay un jefe. La primera victoria contra cada jefe otorga 2 intentos más. La edición Pro no tiene límites.",
+      "ar": "تحصل على 10 محاولات كل صباح في الساعة 06:00. لا تفقد محاولة إلا عند الخسارة. يمكنك كسب 3 محاولات إضافية يوميًا بالفوز بثلاث نجوم أو إصابة المركز 3 مرات متتالية أو إنهاء المرحلة ومعك سهمان على الأقل. في كل مرحلة خامسة زعيم، وهزيمته لأول مرة تمنحك محاولتين إضافيتين. النسخة الاحترافية بلا حدود.",
+      "fr": "Vous recevez 10 essais chaque matin à 06:00. Seule une défaite coûte un essai. Gagnez jusqu’à 3 essais de plus par jour en obtenant 3 étoiles, en touchant le centre 3 fois de suite ou en terminant avec au moins 2 flèches. Un boss apparaît tous les cinq niveaux. La première victoire contre chaque boss rapporte 2 essais de plus. La version Pro est illimitée."
     },
     "cancel_hint_desktop": {
       "en": "RMB / Space — Relax Bow",
-      "ru": "ПКМ / Пробел — Снять тетиву"
+      "ru": "ПКМ / Пробел — Снять тетиву",
+      "he": "ביטול: לחצן ימני או רווח",
+      "zh": "右键或空格键取消",
+      "hi": "दायाँ बटन या स्पेस दबाकर रद्द करें",
+      "es": "Clic der. o espacio: anular",
+      "ar": "إلغاء: الزر الأيمن أو المسافة",
+      "fr": "Clic droit ou espace : annuler"
     },
     "cancel_hint_touch": {
-      "en": "✕ Relax Bow",
-      "ru": "✕ Снять тетиву"
+      "en": "× Relax Bow",
+      "ru": "× Снять тетиву",
+      "he": "× ביטול",
+      "zh": "× 取消",
+      "hi": "× रद्द करें",
+      "es": "× Cancelar",
+      "ar": "× إلغاء",
+      "fr": "× Annuler"
     },
     "hit_all_cleared": {
       "en": "ALL TARGETS CLEARED! +{pts}",
-      "ru": "ВСЕ ЦЕЛИ ПОРАЖЕНЫ! +{pts}"
+      "ru": "ВСЕ ЦЕЛИ ПОРАЖЕНЫ! +{pts}",
+      "he": "כל המטרות נפלו! \u2066+{pts}\u2069",
+      "zh": "全部击倒！+{pts}",
+      "hi": "सभी लक्ष्य गिरे! +{pts}",
+      "es": "¡TODOS ABAJO! +{pts}",
+      "ar": "سقطت كل الأهداف! \u2066+{pts}\u2069",
+      "fr": "CIBLES ABATTUES ! +{pts}"
     },
     "settings_left": {
       "en": "Left-handed touch controls",
-      "ru": "Управление для левшей"
+      "ru": "Управление для левшей",
+      "he": "מצב לשמאליים",
+      "zh": "左手操作",
+      "hi": "बाएँ हाथ से नियंत्रण",
+      "es": "Modo para zurdos",
+      "ar": "التحكم باليد اليسرى",
+      "fr": "Mode gaucher"
     },
     "touch_draw": {
       "en": "Hold",
-      "ru": "Натянуть"
+      "ru": "Натянуть",
+      "he": "מתיחה",
+      "zh": "按住",
+      "hi": "दबाए रखें",
+      "es": "Mantén",
+      "ar": "اضغط مطولًا",
+      "fr": "Maintenir"
     },
     "touch_cancel": {
       "en": "Cancel",
-      "ru": "Отмена"
+      "ru": "Отмена",
+      "he": "ביטול",
+      "zh": "取消",
+      "hi": "रद्द करें",
+      "es": "Cancelar",
+      "ar": "إلغاء",
+      "fr": "Annuler"
     },
     "touch_swipe": {
       "en": "Drag to aim",
-      "ru": "Ведите пальцем"
+      "ru": "Ведите пальцем",
+      "he": "גרירה לכיוון",
+      "zh": "滑动瞄准",
+      "hi": "उँगली घुमाएँ",
+      "es": "Desliza para apuntar",
+      "ar": "اسحب للتصويب",
+      "fr": "Glissez pour viser"
     },
     "touch_aim": {
       "en": "Drag to aim",
-      "ru": "Ведите пальцем для прицеливания"
+      "ru": "Ведите пальцем для прицеливания",
+      "he": "גררו אצבע כדי לכוון",
+      "zh": "滑动手指瞄准",
+      "hi": "उँगली घुमाकर निशाना लगाएँ",
+      "es": "Desliza para apuntar",
+      "ar": "اسحب إصبعك للتصويب",
+      "fr": "Glissez pour viser"
     },
     "touch_hold": {
       "en": "Hold the bow button",
-      "ru": "Зажмите кнопку лука"
+      "ru": "Зажмите кнопку лука",
+      "he": "לחצו לחיצה ממושכת על הקשת",
+      "zh": "按住弓键",
+      "hi": "धनुष का बटन दबाए रखें",
+      "es": "Mantén pulsado el arco",
+      "ar": "اضغط مطولًا على زر القوس",
+      "fr": "Maintenez le bouton de l’arc"
     },
     "touch_fire": {
       "en": "Release to shoot",
-      "ru": "Отпустите для выстрела"
+      "ru": "Отпустите для выстрела",
+      "he": "שחררו כדי לירות",
+      "zh": "松开射击",
+      "hi": "तीर चलाने के लिए छोड़ें",
+      "es": "Suelta para disparar",
+      "ar": "ارفع إصبعك للرمي",
+      "fr": "Relâchez pour tirer"
     }
   }
 }
