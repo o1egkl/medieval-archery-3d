@@ -1,8 +1,6 @@
 extends Control
 
 const CANCEL_OFFSET := Vector2(0, -171)
-const STICK_RADIUS := 96.0
-const STICK_TRAVEL := 60.0
 const CANCEL_RISE := 220.0
 const CANCEL_RADIUS := 68.0
 const GOLD := Color("#f4cc79")
@@ -13,12 +11,13 @@ var last_aim_position := Vector2.ZERO
 var bow_id := -1
 var aimed := false
 var tutorial := true
-var stick_active := false
-var stick := Vector2.ZERO
 var cancel_glow := 0.0
 var bow_start := Vector2.ZERO
+var swipe_background := StyleBoxFlat.new()
 
 func _ready() -> void:
+	swipe_background.bg_color = Color("#291b1599")
+	swipe_background.set_corner_radius_all(30)
 	tutorial = not SaveManager.get_setting("touch_learned", false)
 	visibility_changed.connect(_reset_fingers)
 	camera.shot_fired.connect(_on_shot)
@@ -30,8 +29,6 @@ func _on_shot(_origin: Vector3, _velocity: Vector3) -> void:
 		queue_redraw()
 
 func _reset_fingers() -> void:
-	stick_active = false
-	stick = Vector2.ZERO
 	cancel_glow = 0.0
 	aim_id = -1
 	bow_id = -1
@@ -51,25 +48,6 @@ func bow_center() -> Vector2:
 	if GameConfig.android_ui:
 		return Vector2(148 if SaveManager.get_setting("left_handed", false) else size.x - 148, size.y - 184)
 	return Vector2(132 if SaveManager.get_setting("left_handed", false) else size.x - 132, size.y - 176)
-
-func _stick_center() -> Vector2:
-	var bow := bow_center()
-	return Vector2(size.x - bow.x, bow.y)
-
-func _process(delta: float) -> void:
-	if not stick_active or not camera.input_enabled or stick.length() <= 0.12:
-		return
-	var strength := (stick.length() - 0.12) / 0.88
-	var speed := lerpf(0.95, 0.32, camera.draw_ratio)
-	var sens := float(SaveManager.get_setting("aim_sensitivity", 1.0))
-	camera.aim_by(stick.normalized(), strength * strength * speed * sens * delta)
-	if not aimed:
-		aimed = true
-		queue_redraw()
-
-func _move_stick(pos: Vector2) -> void:
-	stick = ((pos - _stick_center()) / STICK_TRAVEL).limit_length()
-	queue_redraw()
 
 func _cancel_touch() -> void:
 	camera.cancel_draw()
@@ -109,9 +87,8 @@ func _input(event: InputEvent) -> void:
 			elif aim_id == -1:
 				aim_id = event.index
 				last_aim_position = event.position
-				stick_active = android and event.position.distance_to(_stick_center()) <= STICK_RADIUS
-				if stick_active:
-					_move_stick(event.position)
+				if android:
+					queue_redraw()
 		elif event.index == bow_id:
 			if event.canceled:
 				camera.cancel_draw()
@@ -121,13 +98,9 @@ func _input(event: InputEvent) -> void:
 				camera.end_touch_draw()
 		elif event.index == aim_id:
 			aim_id = -1
-			stick_active = false
-			stick = Vector2.ZERO
 			queue_redraw()
 		else:
 			return
-	elif event.index == aim_id and stick_active:
-		_move_stick(event.position)
 	elif event.index == aim_id:
 		# Web drag.relative can include a second finger's movement.
 		# Measure only positions reported by the finger that owns the aim.
@@ -145,24 +118,34 @@ func _input(event: InputEvent) -> void:
 func _caption(center: Vector2, label: String, pixels: int) -> void:
 	draw_string(ThemeDB.fallback_font, center + Vector2(-250, pixels * 0.34), label, HORIZONTAL_ALIGNMENT_CENTER, 500, pixels, Color.WHITE)
 
-func _draw_stick() -> void:
-	var center := _stick_center()
-	draw_circle(center, STICK_RADIUS, Color("#291b1599"))
-	draw_arc(center, 94, 0, TAU, 80, GOLD, 3, true)
-	for axis in [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT]:
-		var tip: Vector2 = center + axis * 83
-		var base: Vector2 = tip - axis * 11
-		var side: Vector2 = axis.orthogonal() * 11
-		draw_polyline(PackedVector2Array([base - side, tip, base + side]), GOLD, 4, true)
-	var knob := center + stick * STICK_TRAVEL
-	draw_circle(knob, 36, INK)
-	draw_circle(knob, 32, GOLD if stick_active else Color("#bf914f"))
-	draw_arc(knob, 27, 0, TAU, 48, Color("#ffe1a0"), 2, true)
+func _draw_swipe_hint() -> void:
+	# Visual cue only. The same drag gesture works anywhere on the field.
+	var bow := bow_center()
+	var center := Vector2(size.x - bow.x, bow.y)
+	draw_set_transform(center, 0)
+	draw_style_box(swipe_background, Rect2(-114, -74, 228, 148))
+	for side in [-1.0, 1.0]:
+		var tip := Vector2(side * 82, -21)
+		draw_line(Vector2(side * 39, -21), tip, GOLD, 4, true)
+		var back := tip - Vector2(side * 12, 0)
+		draw_polyline(PackedVector2Array([back + Vector2.UP * 11, tip, back + Vector2.DOWN * 11]), GOLD, 4, true)
+	# Pointing hand with a contact arc above the fingertip.
+	draw_arc(Vector2(-7, -38), 13, PI, TAU, 20, GOLD, 3, true)
+	var hand := PackedVector2Array([
+		Vector2(-13, 14), Vector2(-30, -9), Vector2(-28, -15), Vector2(-22, -16),
+		Vector2(-12, -8), Vector2(-12, -37), Vector2(-9, -41), Vector2(-5, -41),
+		Vector2(-2, -37), Vector2(-2, -23), Vector2(4, -23), Vector2(8, -19),
+		Vector2(14, -19), Vector2(18, -15), Vector2(23, -15), Vector2(27, -10),
+		Vector2(25, 5), Vector2(20, 14), Vector2(-13, 14)
+	])
+	draw_polyline(hand, Color.WHITE, 3, true)
+	_caption(Vector2(0, 43), LocalizationManager.t("touch_swipe"), 22)
+	draw_set_transform(Vector2.ZERO, 0)
 
 func _draw() -> void:
 	var android := GameConfig.android_ui
-	if android:
-		_draw_stick()
+	if android and aim_id == -1:
+		_draw_swipe_hint()
 	var b := bow_center()
 	var drawing: bool = camera.is_drawing
 	var ratio: float = camera.draw_ratio
@@ -206,8 +189,8 @@ func _draw() -> void:
 			key = "touch_aim"
 		elif drawing:
 			key = "touch_fire"
-		if android and key == "touch_aim":
-			key = "touch_stick"
+		if android and key == "touch_aim" and aim_id == -1:
+			return
 		var hint := Vector2(size.x / 2, size.y - 80)
 		draw_line(hint - Vector2(222,0), hint + Vector2(222,0), INK, 54)
 		_caption(hint, LocalizationManager.t(key), 23)
