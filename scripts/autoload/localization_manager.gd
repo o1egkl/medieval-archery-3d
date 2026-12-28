@@ -22,12 +22,14 @@ const LANGUAGE_LABELS := {
 
 func _ready() -> void:
 	ui_font.base_font = ThemeDB.fallback_font
-	ui_font.fallbacks = [
-		preload("res://assets/fonts/NotoSansHebrew.ttf"),
-		preload("res://assets/fonts/NotoSansArabic.ttf"),
-		preload("res://assets/fonts/NotoSansDevanagari.ttf"),
-		preload("res://assets/fonts/NotoSansSC.ttf")
-	]
+	# Autoload scripts are parsed before fonts are imported on a fresh checkout.
+	var fonts: Array[Font] = []
+	for family in ["Hebrew", "Arabic", "Devanagari", "SC"]:
+		var path := "res://assets/fonts/NotoSans%s.ttf" % family
+		var font := load(path) as Font
+		if font != null:
+			fonts.append(font)
+	ui_font.fallbacks = fonts
 	_load_json()
 	var saved_lang := str(SaveManager.get_setting("language", "ru"))
 	if saved_lang in available_languages:
